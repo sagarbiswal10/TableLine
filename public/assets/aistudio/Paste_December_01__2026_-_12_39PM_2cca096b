@@ -1,0 +1,1918 @@
+Continue working on the existing digital restaurant menu SaaS application created in Prompts 1–6.
+
+IMPORTANT:
+
+DO NOT rebuild the application.
+
+DO NOT remove or break any existing functionality.
+
+Preserve everything already implemented:
+
+- React + Vite
+- Firebase Authentication
+- Firebase Firestore
+- Firebase Storage
+- Multi-restaurant architecture
+- restaurantId-based isolation
+- Admin Portal
+- Customer Portal
+- Kitchen Portal
+- AI Menu Scanner
+- Restaurant management
+- Menu management
+- Categories
+- Menu items
+- Variants
+- Add-ons
+- Branding
+- Theme Builder
+- Customer Digital Menu
+- Table Management
+- QR Codes
+- Table Context
+- Customer Cart
+- Checkout
+- Order Creation
+- Admin Order Board
+- Kitchen Display System
+- Order Status Workflow
+- Preparation Timer
+- Preparation Time Adjustment
+- Customer Live Order Tracking
+
+DO NOT implement payments.
+
+Payments remain deferred until Razorpay credentials are available.
+
+Now implement:
+
+# RESTAURANT SETTINGS + STAFF MANAGEMENT + ROLE-BASED ACCESS CONTROL + BUSINESS HOURS + OPEN/CLOSED ORDERING CONTROL
+
+==================================================
+1. OBJECTIVE
+==================================================
+
+Create a complete restaurant administration/settings system.
+
+Restaurant owners should be able to manage:
+
+- Restaurant information
+- Contact information
+- Address
+- Business hours
+- Open/closed status
+- Ordering settings
+- Staff
+- Staff roles
+- Staff access
+- Customer ordering availability
+- Notification preferences
+- Basic operational settings
+
+The system must use proper role-based permissions.
+
+==================================================
+2. SETTINGS ROUTE
+==================================================
+
+Create:
+
+/admin/settings
+
+Use a professional settings layout.
+
+Desktop:
+
+Sidebar/settings navigation + content panel.
+
+Mobile:
+
+Tabs or dropdown navigation.
+
+Sections:
+
+1. General
+2. Business Hours
+3. Ordering
+4. Staff & Roles
+5. Notifications
+6. Advanced
+
+Do not duplicate the existing Branding/Theme Builder.
+
+Branding should continue to be managed from:
+
+/admin/branding
+
+==================================================
+3. GENERAL SETTINGS
+==================================================
+
+Create:
+
+General Settings
+
+Fields:
+
+Restaurant Name
+Restaurant Slug
+Description
+Phone
+Email
+Website
+WhatsApp
+Address
+City
+State
+Pincode
+Country
+Currency
+Timezone
+
+Default:
+
+Country:
+India
+
+Currency:
+INR
+
+Timezone:
+Asia/Kolkata
+
+Allow the restaurant owner/admin to edit appropriate fields.
+
+==================================================
+4. RESTAURANT NAME
+==================================================
+
+Restaurant name is required.
+
+Validate:
+
+minimum reasonable length
+maximum reasonable length
+
+Do not allow empty restaurant names.
+
+==================================================
+5. RESTAURANT SLUG
+==================================================
+
+Display the current slug.
+
+Example:
+
+the-food-corner
+
+The public menu uses:
+
+/menu/the-food-corner
+
+If slug editing is supported:
+
+- validate uniqueness
+- convert to URL-safe format
+- prevent duplicate slugs
+- warn that changing the slug may affect existing QR links
+
+IMPORTANT:
+
+Do NOT silently break existing QR codes.
+
+If changing the slug would invalidate existing public URLs:
+
+show a clear warning.
+
+==================================================
+6. DESCRIPTION
+==================================================
+
+Allow:
+
+Restaurant Description
+
+Example:
+
+"Authentic Indian cuisine made fresh every day."
+
+Use this on the customer menu where appropriate.
+
+==================================================
+7. CONTACT INFORMATION
+==================================================
+
+Allow:
+
+Phone
+Email
+Website
+WhatsApp
+
+Validate formats.
+
+Do not expose private contact information unless configured for public display.
+
+==================================================
+8. ADDRESS
+==================================================
+
+Fields:
+
+Address Line 1
+Address Line 2
+City
+State
+Pincode
+Country
+
+Use India as default country.
+
+==================================================
+9. CURRENCY
+==================================================
+
+Default:
+
+INR
+
+Display:
+
+₹
+
+Keep currency configuration future-ready.
+
+Do not implement multi-currency conversion.
+
+==================================================
+10. TIMEZONE
+==================================================
+
+Default:
+
+Asia/Kolkata
+
+Store timezone explicitly.
+
+Business-hour calculations must use the restaurant timezone.
+
+Do not rely blindly on the customer's device timezone.
+
+==================================================
+11. BUSINESS HOURS
+==================================================
+
+Create a complete weekly schedule.
+
+Days:
+
+Monday
+Tuesday
+Wednesday
+Thursday
+Friday
+Saturday
+Sunday
+
+Each day should support:
+
+Open/Closed
+
+Opening Time
+
+Closing Time
+
+Example:
+
+Monday
+OPEN
+10:00 AM
+11:00 PM
+
+==================================================
+12. CLOSED DAYS
+==================================================
+
+Allow restaurant to mark a day:
+
+Closed
+
+Example:
+
+Monday:
+Closed
+
+Customer should see appropriate status when the restaurant is closed.
+
+==================================================
+13. MULTIPLE TIME WINDOWS
+==================================================
+
+Design the data model so future support for split hours is possible.
+
+Example:
+
+12:00 PM – 3:00 PM
+6:00 PM – 11:00 PM
+
+If practical, support multiple windows now.
+
+Otherwise create the data structure so it can be extended later without rebuilding the system.
+
+==================================================
+14. OVERNIGHT HOURS
+==================================================
+
+Support restaurants that close after midnight.
+
+Example:
+
+6:00 PM
+to
+1:00 AM
+
+Do not incorrectly treat this as invalid.
+
+Business-hours logic must understand overnight schedules.
+
+==================================================
+15. BUSINESS STATUS
+==================================================
+
+Create calculated restaurant status:
+
+OPEN
+CLOSED
+
+Based on:
+
+Current time
+Restaurant timezone
+Business hours
+Manual override
+
+==================================================
+16. MANUAL OPEN/CLOSED OVERRIDE
+==================================================
+
+Allow authorized admin users to manually:
+
+Open Restaurant
+Close Restaurant
+
+Example:
+
+Restaurant normally opens at 10 AM.
+
+Owner can manually close it at 8 PM.
+
+Provide:
+
+Automatic
+Force Open
+Force Closed
+
+settings.
+
+==================================================
+17. OVERRIDE SAFETY
+==================================================
+
+Clearly show when an override is active.
+
+Example:
+
+Status:
+CLOSED
+
+Reason:
+
+"Manually closed"
+
+Do not make the owner wonder why the restaurant is closed despite business hours.
+
+==================================================
+18. CUSTOMER RESTAURANT STATUS
+==================================================
+
+Customer menu should display:
+
+OPEN
+
+or:
+
+CLOSED
+
+prominently but elegantly.
+
+If closed:
+
+show:
+
+"Currently closed"
+
+and:
+
+"Ordering is unavailable right now."
+
+Do not hide the menu completely unless the restaurant specifically chooses that behavior.
+
+==================================================
+19. ORDERING AVAILABILITY
+==================================================
+
+Create:
+
+Ordering Settings
+
+Options:
+
+Enable Dine-In Ordering
+Enable Counter Ordering
+Allow Ordering When Closed
+Require Table for Dine-In Orders
+Require Customer Name
+Require Customer Phone
+Allow Special Instructions
+
+Default:
+
+Dine-In Ordering:
+ON
+
+Require Customer Name:
+ON
+
+Require Customer Phone:
+ON
+
+Allow Special Instructions:
+ON
+
+Allow Ordering When Closed:
+OFF
+
+==================================================
+20. CLOSED RESTAURANT ORDER BLOCKING
+==================================================
+
+If:
+
+Restaurant CLOSED
+
+and:
+
+Allow Ordering When Closed = false
+
+the customer can:
+
+Browse menu
+
+but cannot:
+
+Add/submit a new order.
+
+Show:
+
+"We're currently closed."
+
+"Please try again during business hours."
+
+Do not break the customer's ability to view the menu.
+
+==================================================
+21. ORDERING PAUSED
+==================================================
+
+Add a separate operational control:
+
+Pause Ordering
+
+This is different from restaurant being closed.
+
+Example:
+
+Restaurant is physically OPEN.
+
+Kitchen becomes overloaded.
+
+Owner clicks:
+
+Pause Ordering
+
+Customer sees:
+
+"Ordering is temporarily paused."
+
+Menu remains visible.
+
+Existing orders continue normally.
+
+==================================================
+22. PAUSE ORDERING CONTROL
+==================================================
+
+Authorized roles:
+
+OWNER
+ADMIN
+MANAGER
+
+should be able to:
+
+Pause Ordering
+Resume Ordering
+
+KITCHEN may optionally have permission if explicitly configured.
+
+Do not automatically grant this to all kitchen users.
+
+==================================================
+23. ORDERING STATUS MODEL
+==================================================
+
+Use clear values such as:
+
+orderingStatus:
+
+OPEN
+PAUSED
+CLOSED
+
+But do not create conflicting duplicate status systems if an equivalent structure already exists.
+
+Restaurant operational state should remain understandable.
+
+==================================================
+24. ORDER CREATION VALIDATION
+==================================================
+
+Update the secure order creation flow from Prompt 5.
+
+Before creating an order, verify:
+
+Restaurant exists
+Restaurant is published
+Restaurant is currently orderable
+Ordering is not paused
+Restaurant is open OR closed ordering is explicitly allowed
+Table is valid if required
+Items are valid
+Items are available
+
+This validation must happen in the trusted order creation layer.
+
+Do NOT rely only on frontend UI.
+
+==================================================
+25. EXISTING ORDERS
+==================================================
+
+When ordering is paused/closed:
+
+Existing orders must continue normally.
+
+Do NOT automatically cancel:
+
+PENDING
+CONFIRMED
+PREPARING
+READY
+
+orders.
+
+Only prevent new order creation.
+
+==================================================
+26. STAFF MANAGEMENT ROUTE
+==================================================
+
+Create:
+
+/admin/staff
+
+or integrate:
+
+/admin/settings/staff
+
+Preferred:
+
+/admin/staff
+
+Add sidebar item:
+
+Staff
+
+==================================================
+27. STAFF ROLES
+==================================================
+
+Implement these roles:
+
+OWNER
+ADMIN
+MANAGER
+KITCHEN
+STAFF
+
+==================================================
+28. ROLE PERMISSIONS
+==================================================
+
+OWNER:
+
+Full access.
+
+Can:
+
+Manage restaurant
+Manage staff
+Manage roles
+Manage settings
+Manage menu
+Manage tables
+Manage QR
+Manage orders
+Manage kitchen
+Manage branding
+Pause ordering
+Close restaurant
+
+ADMIN:
+
+Can:
+
+Manage menu
+Manage tables
+Manage QR
+Manage orders
+Manage kitchen
+Manage branding
+Manage operational settings
+
+Should NOT automatically be allowed to:
+
+Transfer ownership
+Delete restaurant
+Manage owner
+Perform owner-only security actions
+
+MANAGER:
+
+Can:
+
+Manage menu
+Manage tables
+Manage orders
+Access kitchen
+Pause ordering
+
+Should NOT manage:
+
+Staff
+Owner
+Critical security settings
+
+KITCHEN:
+
+Can:
+
+Access kitchen
+View orders
+Accept orders if permitted
+Reject orders if permitted
+Start preparing
+Adjust preparation time
+Mark ready
+Complete orders
+
+Should NOT access:
+
+Staff
+Owner settings
+Sensitive restaurant configuration
+
+STAFF:
+
+Create a limited operational role.
+
+Allow access to features explicitly assigned by the owner/admin.
+
+==================================================
+29. PERMISSION MATRIX
+==================================================
+
+Create a centralized permission system.
+
+Example permissions:
+
+view_menu
+edit_menu
+manage_menu
+manage_tables
+view_orders
+manage_orders
+access_kitchen
+manage_staff
+manage_settings
+manage_branding
+pause_ordering
+manage_business_hours
+manage_restaurant
+manage_owner
+delete_restaurant
+
+Do NOT hard-code permission checks separately across dozens of components.
+
+Create one reusable permission system.
+
+==================================================
+30. ROLE CHECKING
+==================================================
+
+Create utilities/hooks such as:
+
+hasPermission()
+usePermissions()
+useCurrentStaff()
+
+Example:
+
+hasPermission("manage_staff")
+
+Use this in UI.
+
+BUT:
+
+IMPORTANT:
+
+Frontend permission checks are NOT sufficient.
+
+Firebase Security Rules / secure backend must also enforce authorization.
+
+==================================================
+31. STAFF DATA MODEL
+==================================================
+
+Use restaurant-scoped staff membership.
+
+Recommended:
+
+restaurants/{restaurantId}/staff/{uid}
+
+Example:
+
+{
+  uid,
+  restaurantId,
+  name,
+  email,
+  role,
+  status,
+  phone,
+  createdAt,
+  updatedAt,
+  invitedAt,
+  lastLoginAt
+}
+
+Status:
+
+ACTIVE
+INACTIVE
+PENDING
+
+Do not duplicate staff records unnecessarily.
+
+==================================================
+32. OWNER ASSOCIATION
+==================================================
+
+The restaurant must have a clear owner.
+
+Do not allow arbitrary users to declare themselves OWNER.
+
+Owner assignment must be controlled securely.
+
+==================================================
+33. STAFF CREATION
+==================================================
+
+Admin/Owner should be able to:
+
+Add Staff
+
+Fields:
+
+Name
+Email
+Phone
+Role
+
+Do NOT ask admins to enter/store a staff member's password in Firestore.
+
+Never store plain-text passwords.
+
+==================================================
+34. STAFF INVITATION
+==================================================
+
+Prefer a secure Firebase Authentication invitation/onboarding approach.
+
+If full email invitation infrastructure is not available yet:
+
+create a secure pending staff membership flow.
+
+Do NOT create an insecure system where an admin writes another user's password into Firestore.
+
+The staff member must ultimately authenticate using Firebase Authentication.
+
+==================================================
+35. STAFF LOGIN
+==================================================
+
+Staff users should authenticate using Firebase Authentication.
+
+After login:
+
+determine their restaurant membership and role.
+
+Do not allow users to manually select:
+
+OWNER
+ADMIN
+MANAGER
+KITCHEN
+
+from the login page.
+
+Role must come from trusted membership data.
+
+==================================================
+36. MULTI-RESTAURANT STAFF
+==================================================
+
+Architect the membership model so one user could theoretically belong to multiple restaurants in the future.
+
+However:
+
+the current UI can operate with one active restaurant context.
+
+Never assume:
+
+one Firebase user = one restaurant forever.
+
+==================================================
+37. STAFF LIST
+==================================================
+
+Display:
+
+Name
+Email
+Role
+Status
+Last Login
+Actions
+
+Actions:
+
+Edit Role
+Deactivate
+Activate
+
+Do not expose passwords.
+
+==================================================
+38. STAFF ROLE CHANGE
+==================================================
+
+Owner/admin can change appropriate staff roles.
+
+Example:
+
+KITCHEN
+→
+MANAGER
+
+Before changing:
+
+show confirmation.
+
+Example:
+
+"Change Rahul's role from Kitchen to Manager?"
+
+==================================================
+39. STAFF DEACTIVATION
+==================================================
+
+Do not delete staff membership immediately.
+
+Use:
+
+INACTIVE
+
+When inactive:
+
+staff should no longer be able to access the restaurant's protected operational functionality.
+
+Preserve historical order attribution.
+
+==================================================
+40. STAFF REACTIVATION
+==================================================
+
+Allow:
+
+Activate
+
+An inactive staff member can regain access according to their role.
+
+==================================================
+41. OWNER PROTECTION
+==================================================
+
+Do not allow normal admin UI to:
+
+delete owner
+demote owner
+transfer ownership
+
+unless an explicit owner-only workflow is implemented.
+
+For this prompt:
+
+keep owner protected.
+
+==================================================
+42. STAFF AUDIT LOG
+==================================================
+
+Create an audit log for important staff actions.
+
+Examples:
+
+STAFF_CREATED
+STAFF_ROLE_CHANGED
+STAFF_DEACTIVATED
+STAFF_REACTIVATED
+
+Store:
+
+actorUid
+action
+targetUid
+timestamp
+
+Do not store unnecessary sensitive information.
+
+==================================================
+43. SETTINGS AUDIT LOG
+==================================================
+
+For important operational changes, optionally record:
+
+BUSINESS_HOURS_UPDATED
+ORDERING_PAUSED
+ORDERING_RESUMED
+RESTAURANT_FORCE_CLOSED
+RESTAURANT_FORCE_OPEN
+
+This will help future support/debugging.
+
+==================================================
+44. NOTIFICATIONS SETTINGS
+==================================================
+
+Create:
+
+/admin/settings/notifications
+
+or a Notifications section.
+
+Allow:
+
+New Order Sound
+New Order Browser Notification
+Order Status Notifications
+
+Only implement browser notifications if they can be implemented reliably.
+
+Do not add unnecessary external notification services.
+
+==================================================
+45. KITCHEN SOUND INTEGRATION
+==================================================
+
+Reuse the kitchen notification setting from Prompt 6.
+
+Do NOT create a second conflicting sound setting.
+
+If it already exists:
+
+reuse it.
+
+==================================================
+46. RESTAURANT SETTINGS DATA MODEL
+==================================================
+
+Reuse existing restaurant document where appropriate.
+
+Possible structure:
+
+restaurants/{restaurantId}
+
+settings: {
+  timezone,
+  currency,
+  orderingStatus,
+  manualStatusOverride,
+  orderingSettings,
+  businessHours,
+  contact,
+  address
+}
+
+Do NOT create duplicate fields if equivalent fields already exist.
+
+==================================================
+47. BUSINESS HOURS DATA MODEL
+==================================================
+
+Use a structured format.
+
+Example concept:
+
+businessHours: {
+  monday: {
+    enabled: true,
+    windows: [
+      {
+        open: "10:00",
+        close: "23:00"
+      }
+    ]
+  },
+  tuesday: {
+    enabled: false,
+    windows: []
+  }
+}
+
+Use 24-hour storage format:
+
+"10:00"
+
+"23:00"
+
+Display localized 12-hour format where appropriate.
+
+==================================================
+48. OPERATING STATUS CALCULATION
+==================================================
+
+Create a reusable service/utility:
+
+getRestaurantOperatingStatus()
+
+It should consider:
+
+Timezone
+Current date
+Current time
+Business hours
+Manual override
+Ordering pause
+
+Return a clear state.
+
+Example:
+
+{
+  restaurantStatus: "OPEN",
+  orderingStatus: "OPEN",
+  reason: null
+}
+
+or:
+
+{
+  restaurantStatus: "CLOSED",
+  orderingStatus: "CLOSED",
+  reason: "Outside business hours"
+}
+
+==================================================
+49. OVERNIGHT WINDOW LOGIC
+==================================================
+
+Correctly handle:
+
+18:00 → 01:00
+
+Meaning:
+
+6 PM today
+to
+1 AM next day
+
+Do not mark the restaurant closed at midnight incorrectly.
+
+==================================================
+50. CUSTOMER MENU INTEGRATION
+==================================================
+
+Update customer menu from Prompt 3.
+
+Show:
+
+OPEN
+
+CLOSED
+
+PAUSED
+
+according to the restaurant state.
+
+Use the restaurant's branding.
+
+==================================================
+51. CUSTOMER ORDERING BUTTON
+==================================================
+
+When ordering is available:
+
+Show:
+
+Add to Cart
+
+When ordering is paused:
+
+Disable ordering.
+
+Show:
+
+Ordering Paused
+
+When restaurant is closed:
+
+Show:
+
+Restaurant Closed
+
+Do not remove the menu.
+
+==================================================
+52. CART VALIDATION
+==================================================
+
+Update cart/checkout behavior.
+
+If restaurant becomes closed or paused while customer has items in cart:
+
+allow the customer to view their cart.
+
+At order submission:
+
+revalidate restaurant ordering status.
+
+If unavailable:
+
+do not create the order.
+
+Show:
+
+"Ordering is currently unavailable."
+
+==================================================
+53. KITCHEN INTEGRATION
+==================================================
+
+Kitchen should continue processing existing orders even when:
+
+ordering is paused
+restaurant is closed
+
+Do not hide active orders.
+
+==================================================
+54. ADMIN STATUS CONTROL
+==================================================
+
+Create a quick operational control in Admin.
+
+Example:
+
+Restaurant Status
+
+● OPEN
+
+[Pause Ordering]
+
+[Close Restaurant]
+
+Make this accessible from the dashboard.
+
+Do not create duplicate status controls if one already exists.
+
+==================================================
+55. QUICK PAUSE
+==================================================
+
+Allow:
+
+Pause Ordering
+
+with optional reason.
+
+Examples:
+
+Kitchen busy
+High demand
+Temporary issue
+
+Customer can see:
+
+"Ordering is temporarily paused."
+
+==================================================
+56. RESUME ORDERING
+==================================================
+
+When resumed:
+
+orderingStatus:
+
+OPEN
+
+Customer can order again immediately.
+
+==================================================
+57. STAFF ACCESS AFTER DEACTIVATION
+==================================================
+
+If a staff membership is INACTIVE:
+
+protected routes should reject access.
+
+The user should see:
+
+"Your access to this restaurant has been disabled."
+
+Do not expose restaurant data.
+
+==================================================
+58. SECURITY ARCHITECTURE
+==================================================
+
+This is critical.
+
+Do NOT rely only on React route guards.
+
+Enforce authorization through:
+
+Firebase Security Rules
+and/or
+trusted backend/Cloud Functions
+
+depending on the operation.
+
+Never trust:
+
+role
+restaurantId
+uid
+
+provided by arbitrary client payloads.
+
+==================================================
+59. FIRESTORE RULE REQUIREMENTS
+==================================================
+
+Rules must ensure:
+
+Owner can manage their restaurant.
+
+Admin can access allowed operational resources.
+
+Manager can access allowed operational resources.
+
+Kitchen can access kitchen/order resources.
+
+Staff only receives configured permissions.
+
+Inactive staff cannot access protected data.
+
+Customer cannot access staff collections.
+
+Customer cannot modify settings.
+
+Customer cannot modify roles.
+
+Customer cannot modify business hours.
+
+Customer cannot modify restaurant status.
+
+Never use:
+
+allow read, write: if true;
+
+==================================================
+60. STAFF MEMBERSHIP CHECK
+==================================================
+
+For protected operations:
+
+verify that authenticated user has an active membership for:
+
+the same restaurantId.
+
+Do not trust restaurantId sent from the browser.
+
+==================================================
+61. SECURE STAFF ROLE CHANGES
+==================================================
+
+Role changes should be authorized server-side/rules-side.
+
+Do not allow:
+
+a KITCHEN user
+
+to change themselves into:
+
+OWNER
+
+or:
+
+ADMIN.
+
+Do not allow self-promotion.
+
+==================================================
+62. RESTAURANT DELETION
+==================================================
+
+Do NOT implement permanent restaurant deletion in this prompt.
+
+If a delete button already exists:
+
+protect it or disable it unless a secure owner-only workflow exists.
+
+Do not accidentally delete restaurant data.
+
+==================================================
+63. ADVANCED SETTINGS
+==================================================
+
+Create an Advanced section containing non-destructive settings such as:
+
+Restaurant ID
+Created Date
+Current Version
+System Status
+
+Do not expose sensitive Firebase configuration.
+
+Do not display API keys.
+
+==================================================
+64. FIREBASE CONFIG SECURITY
+==================================================
+
+Never display:
+
+Firebase API keys
+service account credentials
+private keys
+server secrets
+
+inside admin UI.
+
+Remember:
+
+Firebase client configuration is not a password, but sensitive server credentials must never be exposed.
+
+==================================================
+65. SETTINGS SAVE BEHAVIOR
+==================================================
+
+Do not save every keystroke.
+
+Use:
+
+Edit
+↓
+Change
+↓
+Save Changes
+
+Show:
+
+Saving...
+Saved successfully
+
+On failure:
+
+preserve unsaved local values.
+
+==================================================
+66. UNSAVED CHANGES
+==================================================
+
+If the user changes settings and attempts to leave:
+
+show:
+
+"You have unsaved changes."
+
+Options:
+
+Stay
+Leave
+
+Do not lose settings accidentally.
+
+==================================================
+67. FORM VALIDATION
+==================================================
+
+Validate:
+
+Email
+Phone
+Website
+Pincode
+Restaurant name
+Slug
+Opening time
+Closing time
+
+Show inline errors.
+
+Do not expose raw Firebase errors.
+
+==================================================
+68. MOBILE SETTINGS
+==================================================
+
+Settings must work on:
+
+320px
+375px
+390px
+414px
+
+Staff management should use cards on mobile.
+
+Business hours should be easy to edit on touch screens.
+
+==================================================
+69. DESKTOP SETTINGS
+==================================================
+
+Desktop should use:
+
+settings sidebar
+content panel
+
+Do not create oversized empty areas.
+
+==================================================
+70. SERVICES
+==================================================
+
+Create/reuse:
+
+services/settingsService.js
+services/staffService.js
+services/restaurantStatusService.js
+services/permissionService.js
+
+Do not put all Firestore operations directly inside React components.
+
+==================================================
+71. HOOKS
+==================================================
+
+Create/reuse:
+
+useRestaurantSettings()
+useRestaurantStatus()
+useStaff()
+usePermissions()
+useCurrentStaff()
+
+Keep business logic reusable.
+
+==================================================
+72. COMPONENTS
+==================================================
+
+Create/reuse:
+
+components/admin/settings/GeneralSettings
+components/admin/settings/BusinessHours
+components/admin/settings/OrderingSettings
+components/admin/settings/NotificationSettings
+components/admin/settings/AdvancedSettings
+
+Staff:
+
+components/admin/staff/StaffList
+components/admin/staff/StaffForm
+components/admin/staff/RoleSelector
+components/admin/staff/PermissionMatrix
+
+Operational:
+
+components/admin/RestaurantStatusControl
+
+Reuse existing components where possible.
+
+==================================================
+73. CUSTOMER ORDER FLOW INTEGRATION
+==================================================
+
+The final flow must now be:
+
+Customer scans QR
+↓
+Restaurant menu opens
+↓
+System checks restaurant status
+↓
+Customer browses menu
+↓
+If ordering OPEN:
+Add to Cart
+↓
+Checkout
+↓
+Order created
+↓
+Kitchen receives order
+↓
+Kitchen accepts
+↓
+Kitchen sets preparation time
+↓
+Customer sees live countdown
+↓
+Kitchen marks READY
+↓
+Customer sees READY
+↓
+Kitchen completes order
+
+If ordering is PAUSED:
+
+Customer can browse
+but cannot place new orders.
+
+If restaurant is CLOSED:
+
+Customer can browse
+but cannot place new orders unless explicitly allowed.
+
+==================================================
+74. IMPORTANT: DO NOT BREAK EXISTING ORDER SYSTEM
+==================================================
+
+Do NOT rebuild:
+
+Order Board
+Kitchen Board
+Preparation Timer
+Customer Countdown
+
+Only integrate restaurant operating status into them.
+
+Existing active orders must continue working.
+
+==================================================
+75. IMPORTANT: DO NOT BREAK QR SYSTEM
+==================================================
+
+Do not regenerate QR codes.
+
+Do not change:
+
+qrToken
+tableId
+tableNumber
+
+Only ensure that the existing QR flow respects restaurant ordering availability.
+
+==================================================
+76. IMPORTANT: DO NOT BREAK MENU SYSTEM
+==================================================
+
+Menu remains accessible when restaurant is closed.
+
+Do not hide published menu items simply because ordering is unavailable.
+
+==================================================
+77. TEST SCENARIO — OWNER
+==================================================
+
+Test:
+
+Owner logs in.
+
+Owner opens:
+
+/admin/settings
+
+Changes:
+
+Monday:
+10:00–23:00
+
+Saves.
+
+System confirms:
+
+Saved successfully.
+
+==================================================
+78. TEST SCENARIO — PAUSE ORDERING
+==================================================
+
+Owner clicks:
+
+Pause Ordering
+
+Customer opens menu.
+
+Customer sees:
+
+Ordering Paused
+
+Menu remains visible.
+
+Customer cannot place a new order.
+
+Existing kitchen orders continue.
+
+==================================================
+79. TEST SCENARIO — OPEN ORDERING
+==================================================
+
+Owner clicks:
+
+Resume Ordering
+
+Customer refreshes menu.
+
+Add to Cart becomes available.
+
+Customer can place an order.
+
+==================================================
+80. TEST SCENARIO — STAFF
+==================================================
+
+Owner creates:
+
+Rahul
+Email
+Role: KITCHEN
+
+Rahul logs in.
+
+Rahul sees:
+
+Kitchen
+
+Rahul does NOT see:
+
+Staff Management
+Owner Settings
+Advanced Settings
+
+==================================================
+81. TEST SCENARIO — MANAGER
+==================================================
+
+Manager can:
+
+View Orders
+Manage Tables
+Access Kitchen
+Manage Menu
+Pause Ordering
+
+Manager cannot:
+
+Manage Staff
+Transfer Ownership
+Delete Restaurant
+
+==================================================
+82. TEST SCENARIO — INACTIVE STAFF
+==================================================
+
+Owner deactivates Rahul.
+
+Rahul attempts to access:
+
+/admin/kitchen
+
+Access is denied.
+
+Show:
+
+"Your access to this restaurant has been disabled."
+
+==================================================
+83. TEST SCENARIO — MULTI-TENANT SECURITY
+==================================================
+
+Restaurant A staff must not be able to:
+
+read Restaurant B settings
+read Restaurant B staff
+read Restaurant B orders
+modify Restaurant B menu
+modify Restaurant B tables
+
+Test this at Firebase Security Rules/backend level.
+
+==================================================
+84. TEST SCENARIO — BUSINESS HOURS
+==================================================
+
+Configure:
+
+10:00 AM – 11:00 PM
+
+At:
+
+9:00 AM
+
+customer sees:
+
+Closed
+
+At:
+
+12:00 PM
+
+customer sees:
+
+Open
+
+At:
+
+11:30 PM
+
+customer sees:
+
+Closed
+
+Use:
+
+Asia/Kolkata
+
+for the restaurant.
+
+==================================================
+85. TEST SCENARIO — OVERNIGHT
+==================================================
+
+Configure:
+
+6:00 PM – 1:00 AM
+
+Verify:
+
+11:00 PM = OPEN
+
+12:30 AM = OPEN
+
+2:00 AM = CLOSED
+
+Do not rely on browser timezone.
+
+==================================================
+86. TEST SCENARIO — FORCE CLOSED
+==================================================
+
+Restaurant normally open.
+
+Owner sets:
+
+Force Closed
+
+Customer immediately sees:
+
+Closed
+
+New orders are blocked.
+
+Existing orders continue.
+
+==================================================
+87. TEST SCENARIO — FORCE OPEN
+==================================================
+
+Restaurant normally closed.
+
+Owner sets:
+
+Force Open
+
+Customer can place orders.
+
+Existing order system continues normally.
+
+==================================================
+88. FINAL TESTING
+==================================================
+
+Test:
+
+1. General settings save.
+2. Restaurant information updates.
+3. Contact information updates.
+4. Address updates.
+5. Timezone works.
+6. Currency remains INR.
+7. Business hours save.
+8. Closed days work.
+9. Overnight hours work.
+10. Restaurant status is calculated correctly.
+11. Manual force open works.
+12. Manual force closed works.
+13. Automatic status works.
+14. Ordering pause works.
+15. Ordering resume works.
+16. Closed restaurant blocks new orders.
+17. Existing orders continue.
+18. Staff creation works.
+19. Staff authentication works.
+20. Staff role assignment works.
+21. Staff deactivation works.
+22. Staff reactivation works.
+23. Role permissions work.
+24. Kitchen role restrictions work.
+25. Manager restrictions work.
+26. Owner protection works.
+27. Audit logging works.
+28. Customer cannot access staff data.
+29. Customer cannot modify settings.
+30. Restaurant isolation works.
+31. Firebase rules enforce permissions.
+32. Secure backend checks restaurant status.
+33. Menu remains visible when closed.
+34. Add to Cart is disabled when ordering unavailable.
+35. Checkout rejects newly unavailable ordering.
+36. Existing orders continue through kitchen.
+37. Mobile settings work.
+38. Desktop settings work.
+39. No console errors.
+40. No insecure Firestore rules are introduced.
+41. Existing AI scanner works.
+42. Existing menu management works.
+43. Existing branding works.
+44. Existing QR system works.
+45. Existing cart works.
+46. Existing checkout works.
+47. Existing order board works.
+48. Existing kitchen timer works.
+49. Existing customer countdown works.
+
+==================================================
+FINAL IMPLEMENTATION REQUIREMENT
+==================================================
+
+Actually implement this functionality in the existing project.
+
+Do NOT only describe the solution.
+
+Do NOT rebuild the application.
+
+Preserve everything from Prompts 1–6.
+
+At the end provide a concise summary of:
+
+- Files created/modified
+- Restaurant settings structure
+- Business-hours structure
+- Restaurant status logic
+- Ordering pause logic
+- Staff structure
+- Roles and permissions
+- Firebase Security Rule changes
+- Backend/Cloud Function changes if required
+- Any Firestore indexes required
+- Any manual Firebase configuration required
+- Any remaining issues
+
+The next prompt will implement:
+
+ANALYTICS + DASHBOARD + SALES REPORTS + ORDER REPORTS + MENU PERFORMANCE + RESTAURANT INSIGHTS.
+
+Do not implement that module yet.

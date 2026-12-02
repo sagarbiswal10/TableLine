@@ -1,0 +1,6 @@
+{
+  "name": "Tableline",
+  "description": "Multi-tenant digital restaurant menu, QR table ordering, admin operations, and kitchen display SaaS platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

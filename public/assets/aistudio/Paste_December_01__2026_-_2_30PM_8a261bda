@@ -1,0 +1,2099 @@
+Continue working on the existing digital restaurant menu SaaS application created in Prompts 1–8.
+
+IMPORTANT:
+
+DO NOT rebuild the application.
+
+DO NOT remove or break any existing functionality.
+
+Preserve everything already implemented in Prompts 1–8, including:
+
+- React + Vite
+- Firebase Authentication
+- Firebase Firestore
+- Firebase Storage
+- Multi-restaurant architecture
+- restaurantId isolation
+- Admin Portal
+- Customer Portal
+- Kitchen Portal
+- AI Menu Scanner
+- Menu Management
+- Categories
+- Menu Items
+- Variants
+- Add-ons
+- Branding
+- Theme Builder
+- Restaurant Settings
+- Business Hours
+- Open/Closed status
+- Pause Ordering
+- Staff Management
+- Role-Based Access Control
+- QR Codes
+- Table Management
+- Customer Cart
+- Checkout
+- Order Creation
+- Admin Orders
+- Kitchen Display System
+- Order Status Workflow
+- Preparation Timer
+- Customizable Preparation Time
+- Customer Live Order Tracking
+- Analytics
+- Dashboard
+- Sales Reports
+
+Payments are still DEFERRED.
+
+DO NOT implement Razorpay, Stripe, UPI, or any online payment gateway.
+
+Now focus ONLY on improving the CUSTOMER EXPERIENCE and DIGITAL MENU UX.
+
+==================================================
+1. OBJECTIVE
+==================================================
+
+Make the customer-facing digital menu feel like a polished commercial restaurant ordering application.
+
+The customer experience should be:
+
+Fast
+Mobile-first
+Simple
+Modern
+Easy to understand
+Touch-friendly
+Visually attractive
+Low-friction
+
+The primary flow must remain:
+
+QR Scan
+↓
+Restaurant Menu
+↓
+Browse
+↓
+Search / Category
+↓
+Item Details
+↓
+Customize
+↓
+Add to Cart
+↓
+Cart
+↓
+Customer Details
+↓
+Place Order
+↓
+Order Confirmation
+↓
+Live Order Tracking
+↓
+Preparing Countdown
+↓
+Ready
+↓
+Completed
+
+==================================================
+2. CUSTOMER MENU ROUTE
+==================================================
+
+Preserve the existing route:
+
+/menu/:restaurantSlug
+
+If table context exists:
+
+/menu/:restaurantSlug?table=:qrToken
+
+Do NOT change the QR architecture.
+
+==================================================
+3. MOBILE-FIRST MENU
+==================================================
+
+Optimize the customer menu primarily for:
+
+320px
+375px
+390px
+414px
+
+The interface must also work on:
+
+Tablet
+Desktop
+
+Mobile should be the priority because most customers will scan QR codes using phones.
+
+==================================================
+4. RESTAURANT HEADER
+==================================================
+
+Improve the restaurant header.
+
+Display:
+
+Restaurant Logo
+Restaurant Name
+Short Description
+Restaurant Status
+
+Example:
+
+The Food Corner
+
+Authentic Indian Cuisine
+
+● Open
+
+If closed:
+
+● Closed
+
+If paused:
+
+● Ordering Paused
+
+Use the existing restaurant branding/theme.
+
+==================================================
+5. TABLE CONTEXT
+==================================================
+
+If the QR scan contains a valid table:
+
+show:
+
+Table 07
+
+or:
+
+Table 7
+
+Use existing table context.
+
+Do not ask the customer to manually enter the table number when it has already been identified from the QR code.
+
+==================================================
+6. INVALID TABLE
+==================================================
+
+If a table token is invalid:
+
+Do NOT silently assign another table.
+
+Show a clear message:
+
+"Table information could not be verified."
+
+Do not allow the customer to accidentally place an order against another table.
+
+==================================================
+7. MENU SEARCH
+==================================================
+
+Add a prominent search field.
+
+Placeholder:
+
+"Search dishes..."
+
+Search across:
+
+Item Name
+Description
+Category
+
+Search should be:
+
+Fast
+Case-insensitive
+Mobile-friendly
+
+==================================================
+8. SEARCH UX
+==================================================
+
+When searching:
+
+Show matching items immediately.
+
+Example:
+
+Search:
+Paneer
+
+Results:
+
+Paneer Tikka
+Paneer Butter Masala
+Paneer Chilli
+
+If no result:
+
+"No dishes found."
+
+Provide:
+
+"Try another search."
+
+==================================================
+9. CATEGORY NAVIGATION
+==================================================
+
+Create a sticky horizontal category selector.
+
+Example:
+
+All
+Starters
+Main Course
+Breads
+Rice
+Desserts
+Beverages
+
+Clicking a category should scroll/filter appropriately.
+
+Make it touch-friendly.
+
+==================================================
+10. CATEGORY ACTIVE STATE
+==================================================
+
+Clearly indicate the selected category.
+
+Do not use excessive animation.
+
+Keep navigation fast.
+
+==================================================
+11. MENU ITEM CARD
+==================================================
+
+Improve item cards.
+
+Display:
+
+Image
+Name
+Short Description
+Price
+Veg/Non-Veg indicator if configured
+Availability
+Add button
+
+Example:
+
+Paneer Tikka
+
+Char-grilled cottage cheese...
+
+₹240
+
+[+ Add]
+
+==================================================
+12. ITEM IMAGES
+==================================================
+
+Use existing uploaded menu images where available.
+
+If an item has no image:
+
+use a clean placeholder.
+
+Do not create broken image icons.
+
+Use lazy loading where appropriate.
+
+==================================================
+13. ITEM AVAILABILITY
+==================================================
+
+If item is unavailable:
+
+show:
+
+Currently Unavailable
+
+Disable Add.
+
+Do not hide the item completely unless restaurant settings specifically support hiding unavailable items.
+
+==================================================
+14. ITEM DETAILS
+==================================================
+
+Clicking an item should open:
+
+Modal
+Drawer
+or dedicated item detail view
+
+depending on existing architecture.
+
+Show:
+
+Large Image
+Item Name
+Description
+Price
+Variants
+Add-ons
+Special Instructions
+Quantity
+Total Price
+Add to Cart
+
+==================================================
+15. VARIANTS
+==================================================
+
+If item has variants:
+
+Example:
+
+Size
+
+Regular ₹180
+Large ₹240
+
+Customer must select required variant before adding to cart.
+
+Clearly indicate:
+
+Required
+
+when selection is mandatory.
+
+==================================================
+16. ADD-ONS
+==================================================
+
+Support:
+
+Required add-ons
+Optional add-ons
+
+Example:
+
+Extra Cheese +₹40
+Extra Paneer +₹60
+
+Calculate add-on totals correctly.
+
+==================================================
+17. REQUIRED ADD-ONS
+==================================================
+
+If a required add-on exists:
+
+customer cannot add the item until selection is complete.
+
+Show inline validation.
+
+Example:
+
+"Please select one option."
+
+Do not simply disable the button without explaining why.
+
+==================================================
+18. QUANTITY
+==================================================
+
+Provide:
+
+−
+1
++
+
+Allow quantity increase/decrease.
+
+Prevent quantity from becoming:
+
+0
+
+inside item customization.
+
+Minimum:
+
+1
+
+==================================================
+19. SPECIAL INSTRUCTIONS
+==================================================
+
+Allow:
+
+"Less spicy"
+"No onions"
+"Extra crispy"
+
+if enabled by restaurant settings.
+
+Use a reasonable character limit.
+
+Do not allow unlimited text.
+
+==================================================
+20. ITEM TOTAL
+==================================================
+
+Display dynamic item total.
+
+Example:
+
+Base Price:
+₹220
+
+Add-ons:
+₹60
+
+Quantity:
+2
+
+Total:
+₹560
+
+Update immediately when selections change.
+
+==================================================
+21. ADD TO CART
+==================================================
+
+Button:
+
+Add to Cart — ₹560
+
+When successful:
+
+show subtle confirmation.
+
+Example:
+
+"Added to cart"
+
+Do not interrupt the customer with unnecessary popups.
+
+==================================================
+22. CART PERSISTENCE
+==================================================
+
+Preserve the existing cart system.
+
+Cart must remain available during:
+
+navigation
+search
+category changes
+item detail changes
+
+Persist appropriately using the existing cart service.
+
+==================================================
+23. CART SCOPE
+==================================================
+
+Cart must remain scoped to:
+
+restaurantId
+table context where appropriate
+
+Do NOT allow:
+
+Restaurant A cart
+
+to appear in:
+
+Restaurant B menu.
+
+==================================================
+24. CART BUTTON
+==================================================
+
+Create a floating/sticky cart button on mobile when cart contains items.
+
+Example:
+
+🛒 3 items
+₹680
+
+View Cart
+
+Use existing theme.
+
+==================================================
+25. CART DRAWER/PAGE
+==================================================
+
+Improve cart UI.
+
+Display:
+
+Item
+Variant
+Add-ons
+Quantity
+Price
+Item Total
+
+Allow:
+
+Increase quantity
+Decrease quantity
+Remove item
+Edit customization
+
+==================================================
+26. EDIT CART ITEM
+==================================================
+
+Customer should be able to tap:
+
+Edit
+
+and reopen the item customization.
+
+Changes should update the cart item correctly.
+
+Do not create duplicate cart entries unnecessarily.
+
+==================================================
+27. CART SUMMARY
+==================================================
+
+Display:
+
+Subtotal
+Tax if configured
+Service Charge if configured
+Total
+
+Use the existing trusted calculation logic.
+
+Do NOT trust client-submitted totals.
+
+==================================================
+28. ORDERING STATUS
+==================================================
+
+Reuse Prompt 7 restaurant status.
+
+If:
+
+OPEN
+
+customer can order.
+
+If:
+
+PAUSED
+
+customer can browse but cannot submit new orders.
+
+If:
+
+CLOSED
+
+customer can browse but cannot submit new orders unless explicitly allowed.
+
+==================================================
+29. CART WHEN ORDERING PAUSED
+==================================================
+
+If customer already has items in cart and restaurant becomes paused:
+
+Do not delete the cart.
+
+Show:
+
+"Ordering is temporarily paused."
+
+Disable:
+
+Place Order
+
+Allow customer to continue viewing/editing cart.
+
+==================================================
+30. CHECKOUT
+==================================================
+
+Improve checkout UX.
+
+Display:
+
+Table
+Customer Name
+Phone
+Special Instructions
+Order Summary
+
+Keep the checkout short.
+
+Do not add unnecessary fields.
+
+==================================================
+31. CUSTOMER NAME
+==================================================
+
+Use restaurant setting:
+
+Require Customer Name
+
+If enabled:
+
+required.
+
+If disabled:
+
+optional.
+
+==================================================
+32. CUSTOMER PHONE
+==================================================
+
+Use restaurant setting:
+
+Require Customer Phone
+
+If enabled:
+
+required.
+
+Validate reasonable phone format.
+
+Do not expose the phone publicly.
+
+==================================================
+33. CUSTOMER INFORMATION
+==================================================
+
+Do not require customer account creation.
+
+The ordering flow should remain:
+
+Scan QR
+↓
+Order
+
+No mandatory signup.
+
+==================================================
+34. PLACE ORDER
+==================================================
+
+Button:
+
+Place Order
+
+Before submission:
+
+revalidate:
+
+Restaurant
+Table
+Menu items
+Item availability
+Prices
+Variants
+Add-ons
+Ordering status
+
+Do not trust:
+
+price
+tax
+total
+restaurantId
+tableId
+
+from the client.
+
+==================================================
+35. ORDER CONFIRMATION
+==================================================
+
+After successful order:
+
+show a beautiful confirmation screen.
+
+Example:
+
+Order Placed!
+
+Order #1042
+
+Table 7
+
+Your order has been sent to the kitchen.
+
+[Track Order]
+
+==================================================
+36. ORDER NUMBER
+==================================================
+
+Use the existing human-friendly order number.
+
+Do not expose Firestore document ID as the primary customer-facing order number.
+
+==================================================
+37. LIVE ORDER TRACKING
+==================================================
+
+Create/improve:
+
+/order/:orderId
+
+or the existing equivalent.
+
+Customer should see:
+
+Order #1042
+
+Table 7
+
+==================================================
+38. ORDER STATUS TIMELINE
+==================================================
+
+Display:
+
+✓ Order Placed
+
+✓ Order Accepted
+
+● Preparing
+
+○ Ready
+
+○ Completed
+
+Use clear visual progression.
+
+==================================================
+39. STATUS DEFINITIONS
+==================================================
+
+PENDING:
+
+Order received.
+
+CONFIRMED:
+
+Kitchen/restaurant accepted the order.
+
+PREPARING:
+
+Kitchen is preparing the order.
+
+READY:
+
+Food is ready.
+
+COMPLETED:
+
+Order completed.
+
+CANCELLED:
+
+Order cancelled.
+
+Reuse existing order status values.
+
+Do NOT create duplicate status systems.
+
+==================================================
+40. PREPARATION TIMER
+==================================================
+
+This is critical.
+
+When kitchen accepts the order and sets preparation time:
+
+example:
+
+20 minutes
+
+Customer should immediately see:
+
+Estimated preparation time:
+
+20 min
+
+and:
+
+Countdown
+
+19:59
+19:58
+19:57
+
+The timer must update smoothly.
+
+==================================================
+41. TIMER SOURCE OF TRUTH
+==================================================
+
+Do NOT write countdown seconds to Firestore every second.
+
+Store timestamps such as:
+
+preparationStartedAt
+estimatedReadyAt
+
+Calculate the remaining time locally.
+
+Example:
+
+remainingSeconds =
+estimatedReadyAt - currentTime
+
+This prevents unnecessary Firestore writes.
+
+==================================================
+42. KITCHEN TIME ADJUSTMENT
+==================================================
+
+Reuse the kitchen functionality from previous prompts.
+
+Kitchen should be able to adjust:
+
+Estimated Preparation Time
+
+Example:
+
+Initial:
+
+20 minutes
+
+Kitchen changes:
+
+30 minutes
+
+Customer should automatically see:
+
+Estimated time updated to 30 minutes.
+
+==================================================
+43. TIME INCREASE
+==================================================
+
+If kitchen increases preparation time:
+
+20 min
+→
+30 min
+
+customer should see an appropriate message:
+
+"Preparation time has been updated."
+
+Do not create a new order.
+
+Do not restart the order status.
+
+==================================================
+44. TIME DECREASE
+==================================================
+
+If kitchen decreases:
+
+20 min
+→
+15 min
+
+customer timer should update accordingly.
+
+==================================================
+45. TIMER COMPLETION
+==================================================
+
+When countdown reaches:
+
+00:00
+
+Do NOT automatically mark the order READY.
+
+The kitchen must control actual readiness.
+
+Instead show:
+
+"Your order is taking a little longer than expected."
+
+if the order remains PREPARING.
+
+==================================================
+46. READY STATUS
+==================================================
+
+When kitchen marks:
+
+READY
+
+customer should immediately see:
+
+✓ Your order is ready!
+
+Hide or stop the preparation countdown.
+
+==================================================
+47. COMPLETED STATUS
+==================================================
+
+When:
+
+COMPLETED
+
+show:
+
+"Order completed."
+
+Provide:
+
+Order Summary
+
+==================================================
+48. CANCELLED STATUS
+==================================================
+
+If order is cancelled:
+
+show:
+
+"Order Cancelled"
+
+If cancellation reason exists and is safe to expose:
+
+display it.
+
+Do not expose internal admin notes.
+
+==================================================
+49. LIVE FIRESTORE LISTENER
+==================================================
+
+Use a real-time listener for the customer's own order.
+
+The customer should receive status updates without refreshing.
+
+IMPORTANT:
+
+The customer must only be able to listen to their own authorized order.
+
+Do not expose all restaurant orders.
+
+==================================================
+50. CUSTOMER ORDER SECURITY
+==================================================
+
+Do not assume:
+
+knowing an orderId
+
+automatically grants access.
+
+Implement a secure mechanism for customer order tracking.
+
+Possible approach:
+
+secure customer order token/session identifier
+
+or another secure design compatible with the existing architecture.
+
+Do not make all orders publicly readable.
+
+==================================================
+51. ORDER TRACKING URL
+==================================================
+
+If the customer opens the tracking URL later:
+
+restore the order tracking experience securely.
+
+Do not require Firebase account creation unless the existing architecture specifically uses it.
+
+==================================================
+52. RECENT ORDER ACCESS
+==================================================
+
+If appropriate, keep the latest customer order reference locally on the device.
+
+Do not store unnecessary sensitive customer information.
+
+==================================================
+53. ORDER STATUS NOTIFICATIONS
+==================================================
+
+Within the web application, show status updates such as:
+
+"Order accepted"
+
+"Your order is now being prepared"
+
+"Preparation time updated to 25 minutes"
+
+"Your order is ready"
+
+Do not implement external SMS/WhatsApp notifications in this prompt.
+
+==================================================
+54. CUSTOMER FEEDBACK
+==================================================
+
+Do not implement ratings/reviews yet unless an existing feature already exists.
+
+Keep this prompt focused on ordering UX.
+
+==================================================
+55. MENU FAVORITES
+==================================================
+
+Add lightweight favorites functionality if compatible with the current architecture.
+
+Customers do not need an account.
+
+Use local device storage.
+
+Allow:
+
+♡ Favorite
+
+♥ Favorited
+
+Favorites should be scoped to the restaurant.
+
+Do not send favorite data to Firestore unless required.
+
+==================================================
+56. RECENTLY VIEWED
+==================================================
+
+Optionally maintain a small local list of recently viewed items.
+
+Limit:
+
+5–10 items.
+
+Do not store unnecessary personal information.
+
+==================================================
+57. MENU SORTING
+==================================================
+
+If useful, provide simple sorting:
+
+Popular
+Price Low to High
+Price High to Low
+
+Do not overcomplicate the customer experience.
+
+Only show sorting if enough menu items exist.
+
+==================================================
+58. POPULAR ITEMS
+==================================================
+
+If analytics data is available from Prompt 8:
+
+show:
+
+Popular
+
+or:
+
+Customer Favorites
+
+for high-selling items.
+
+Do not fabricate popularity.
+
+If no analytics data is available:
+
+do not display fake popularity badges.
+
+==================================================
+59. DIETARY INFORMATION
+==================================================
+
+If menu items already contain:
+
+Veg
+Non-Veg
+Spicy
+Allergen
+Dietary tags
+
+display them clearly.
+
+Do not invent dietary information.
+
+==================================================
+60. MENU ITEM DESCRIPTION
+==================================================
+
+Keep descriptions readable.
+
+Do not show huge paragraphs.
+
+Use:
+
+2–3 lines
+
+with expandable text where necessary.
+
+==================================================
+61. IMAGE PERFORMANCE
+==================================================
+
+Optimize images.
+
+Use:
+
+lazy loading
+appropriate sizing
+responsive images where possible
+
+Do not load all high-resolution images immediately.
+
+==================================================
+62. CUSTOMER LOADING STATES
+==================================================
+
+Use skeleton loaders for:
+
+Restaurant header
+Categories
+Menu items
+Cart
+Order tracking
+
+Avoid blank screens.
+
+==================================================
+63. CUSTOMER ERROR STATES
+==================================================
+
+Examples:
+
+Menu failed to load:
+
+"Unable to load the menu."
+
+Order failed:
+
+"We couldn't place your order. Please try again."
+
+Order tracking failed:
+
+"Unable to load order status."
+
+Provide:
+
+Retry
+
+Do not expose raw Firebase errors.
+
+==================================================
+64. OFFLINE HANDLING
+==================================================
+
+If internet connectivity is lost:
+
+show:
+
+"You appear to be offline."
+
+Do not falsely show:
+
+Order Placed
+
+unless the server confirmed it.
+
+This is extremely important.
+
+==================================================
+65. DOUBLE ORDER PREVENTION
+==================================================
+
+Prevent accidental double submission.
+
+When customer taps:
+
+Place Order
+
+immediately show:
+
+Placing Order...
+
+Disable the button.
+
+Do not create duplicate orders because the user tapped twice.
+
+==================================================
+66. ORDER CREATION IDEMPOTENCY
+==================================================
+
+If the existing architecture allows it:
+
+use a client-generated request/order submission identifier.
+
+The trusted order creation layer should prevent accidental duplicate order creation.
+
+Do not rely only on disabling the button.
+
+==================================================
+67. CUSTOMER SUCCESS EXPERIENCE
+==================================================
+
+After order placement:
+
+Do NOT redirect back to the menu.
+
+Take customer to:
+
+Order Tracking.
+
+Primary button:
+
+Track Order
+
+Secondary:
+
+Back to Menu
+
+==================================================
+68. ORDER TRACKING HEADER
+==================================================
+
+Show:
+
+Restaurant Name
+Order Number
+Table Number
+Current Status
+
+Keep it visually clear.
+
+==================================================
+69. ESTIMATED TIME DISPLAY
+==================================================
+
+During PREPARING:
+
+show prominently:
+
+Estimated Ready In
+
+14 min
+
+or:
+
+Ready Around
+
+8:35 PM
+
+Use restaurant timezone for displayed times.
+
+==================================================
+70. TIMER STATES
+==================================================
+
+Timer should visually communicate:
+
+Normal countdown
+
+Low time
+
+Overdue
+
+Do not use excessive animations.
+
+If overdue:
+
+show:
+
+"Taking a little longer than expected"
+
+instead of negative wording.
+
+==================================================
+71. CUSTOMER ORDER SUMMARY
+==================================================
+
+Always allow customer to expand:
+
+Order Summary
+
+Show:
+
+Items
+Quantity
+Variants
+Add-ons
+Subtotal
+Tax
+Service Charge
+Total
+
+Use order snapshots.
+
+==================================================
+72. CUSTOMER MENU NAVIGATION
+==================================================
+
+Keep navigation simple:
+
+Home/Menu
+Search
+Cart
+Order Tracking
+
+Do not create a complex app-like navigation system unnecessarily.
+
+==================================================
+73. BOTTOM NAVIGATION
+==================================================
+
+On mobile, consider:
+
+Menu
+Search
+Cart
+Order
+
+Use only if it improves usability.
+
+Do not duplicate too many navigation systems.
+
+==================================================
+74. DESKTOP CUSTOMER EXPERIENCE
+==================================================
+
+On desktop:
+
+center the menu experience.
+
+Use appropriate max-width.
+
+Do not stretch menu cards across the entire screen.
+
+==================================================
+75. CUSTOMER THEME
+==================================================
+
+Respect restaurant branding from Prompt 7.
+
+Use:
+
+Primary Color
+Secondary Color
+Font
+Logo
+Theme
+
+Do not override restaurant branding with hard-coded colors.
+
+==================================================
+76. ACCESSIBILITY
+==================================================
+
+Implement:
+
+Readable text
+Proper contrast
+Keyboard accessibility
+Touch-friendly buttons
+ARIA labels where necessary
+Visible focus states
+
+Do not rely only on color to communicate:
+
+Available
+Unavailable
+Selected
+Error
+
+==================================================
+77. FONT SIZE
+==================================================
+
+Customer mobile interface should remain readable.
+
+Avoid tiny text.
+
+Buttons should be comfortable to tap.
+
+==================================================
+78. ANIMATION
+==================================================
+
+Use subtle animation for:
+
+Cart added
+Status changes
+Drawer opening
+Order progress
+
+Do not create heavy animations that slow mobile devices.
+
+==================================================
+79. CUSTOMER SECURITY
+==================================================
+
+Customer must never be able to modify:
+
+restaurant settings
+menu prices
+order totals
+staff
+analytics
+tables
+roles
+
+All trusted values must be validated server-side.
+
+==================================================
+80. PRICE VALIDATION
+==================================================
+
+Before order creation:
+
+fetch/validate current menu pricing and availability.
+
+If price changed while customer was browsing:
+
+show:
+
+"Some item prices have changed. Please review your cart."
+
+Do not silently charge the old client-side price.
+
+==================================================
+81. ITEM REMOVED WHILE IN CART
+==================================================
+
+If an item becomes unavailable:
+
+show:
+
+"Paneer Tikka is currently unavailable."
+
+Allow customer to remove it.
+
+Do not submit an invalid order.
+
+==================================================
+82. ADD-ON REMOVED WHILE IN CART
+==================================================
+
+If an add-on becomes unavailable:
+
+identify the affected item.
+
+Ask customer to review the item.
+
+Do not silently modify their order.
+
+==================================================
+83. RESTAURANT CLOSURE DURING CHECKOUT
+==================================================
+
+If restaurant closes while customer is checking out:
+
+final server validation must reject the new order unless:
+
+Allow Ordering When Closed = true.
+
+Show a clear message.
+
+Do not lose the entire cart.
+
+==================================================
+84. TABLE VALIDATION
+==================================================
+
+At order creation:
+
+validate:
+
+restaurantId
+tableId
+qrToken/table context
+
+The table must belong to the restaurant.
+
+Never trust a table ID supplied from another restaurant.
+
+==================================================
+85. CUSTOMER ORDER STATUS FLOW
+==================================================
+
+The final customer flow must be:
+
+ORDER PLACED
+↓
+ORDER ACCEPTED
+↓
+PREPARING
+↓
+COUNTDOWN
+↓
+READY
+↓
+COMPLETED
+
+If rejected:
+
+CANCELLED
+
+Reuse existing order status architecture.
+
+==================================================
+86. KITCHEN-CUSTOMER SYNCHRONIZATION
+==================================================
+
+This is critical.
+
+When Kitchen performs:
+
+Accept Order
+
+Customer:
+
+Order Accepted
+
+When Kitchen performs:
+
+Start Preparing
+
+Customer:
+
+Preparing
+
+When Kitchen sets:
+
+20 minutes
+
+Customer:
+
+20-minute countdown
+
+When Kitchen changes:
+
+20 → 30 minutes
+
+Customer:
+
+30-minute countdown
+
+When Kitchen marks:
+
+Ready
+
+Customer:
+
+Order Ready
+
+When Kitchen marks:
+
+Completed
+
+Customer:
+
+Order Completed
+
+All updates should happen in real time.
+
+==================================================
+87. NO TIMER WRITES
+==================================================
+
+Do NOT update Firestore every second for the countdown.
+
+Only store important timestamp changes.
+
+Calculate countdown locally.
+
+==================================================
+88. CUSTOMER DATA PRIVACY
+==================================================
+
+Do not expose:
+
+other customer orders
+other tables' order details
+restaurant staff details
+internal kitchen notes
+admin analytics
+
+==================================================
+89. PERFORMANCE
+==================================================
+
+Optimize:
+
+Menu loading
+Search
+Category filtering
+Images
+Cart
+Order tracking
+
+Avoid unnecessary Firestore reads.
+
+Do not attach listeners to the entire restaurant order collection from the customer portal.
+
+==================================================
+90. FIREBASE SECURITY
+==================================================
+
+Update Firebase Security Rules where required.
+
+Customers should only access:
+
+published restaurant/menu information
+their authorized order tracking information
+
+Customers must NOT access:
+
+staff
+settings
+analytics
+other orders
+other customers
+private restaurant data
+
+Never use:
+
+allow read, write: if true;
+
+==================================================
+91. SERVICES
+==================================================
+
+Create/reuse:
+
+services/customerMenuService.js
+services/customerOrderTrackingService.js
+services/favoriteService.js
+services/customerCartService.js
+
+Do not duplicate existing services.
+
+==================================================
+92. HOOKS
+==================================================
+
+Create/reuse:
+
+useCustomerMenu()
+useMenuSearch()
+useFavorites()
+useCustomerCart()
+useOrderTracking()
+useOrderCountdown()
+
+Reuse existing hooks where possible.
+
+==================================================
+93. COMPONENTS
+==================================================
+
+Create/reuse:
+
+components/customer/RestaurantHeader
+components/customer/CategoryNav
+components/customer/MenuSearch
+components/customer/MenuItemCard
+components/customer/MenuItemDetails
+components/customer/CustomizationPanel
+components/customer/FloatingCart
+components/customer/CartDrawer
+components/customer/CheckoutForm
+components/customer/OrderConfirmation
+components/customer/OrderTracker
+components/customer/OrderTimeline
+components/customer/PreparationCountdown
+components/customer/OrderSummary
+
+Do not create duplicates if equivalent components already exist.
+
+==================================================
+94. FINAL CUSTOMER EXPERIENCE
+==================================================
+
+Customer should experience:
+
+SCAN QR
+↓
+Restaurant opens
+↓
+Table automatically identified
+↓
+Restaurant status displayed
+↓
+Browse menu
+↓
+Search
+↓
+Select category
+↓
+Open item
+↓
+Select variant
+↓
+Select add-ons
+↓
+Add special instructions
+↓
+Add to Cart
+↓
+View Cart
+↓
+Checkout
+↓
+Server validates order
+↓
+Order Placed
+↓
+Kitchen receives order
+↓
+Kitchen accepts
+↓
+Customer sees "Preparing"
+↓
+Kitchen sets estimated time
+↓
+Customer sees live countdown
+↓
+Kitchen can increase/decrease time
+↓
+Customer timer updates
+↓
+Kitchen marks Ready
+↓
+Customer sees "Order Ready"
+↓
+Kitchen completes
+↓
+Customer sees "Completed"
+
+==================================================
+95. TEST SCENARIO — NORMAL ORDER
+==================================================
+
+Test:
+
+Customer scans Table 7 QR.
+
+Menu opens.
+
+Customer adds:
+
+2 × Paneer Tikka
+
+1 × Butter Naan
+
+Customer checks cart.
+
+Places order.
+
+Kitchen receives order.
+
+Kitchen accepts.
+
+Customer immediately sees:
+
+Order Accepted.
+
+Kitchen starts preparing.
+
+Customer sees:
+
+Preparing
+
+Kitchen sets:
+
+20 minutes.
+
+Customer sees:
+
+20:00
+
+Countdown begins.
+
+==================================================
+96. TEST SCENARIO — TIMER CHANGE
+==================================================
+
+Kitchen changes:
+
+20 minutes
+→
+30 minutes
+
+Customer automatically sees:
+
+30-minute estimate.
+
+No page refresh.
+
+No duplicate order.
+
+==================================================
+97. TEST SCENARIO — TIMER REDUCTION
+==================================================
+
+Kitchen changes:
+
+30 minutes
+→
+15 minutes
+
+Customer sees:
+
+15-minute estimate.
+
+==================================================
+98. TEST SCENARIO — READY
+==================================================
+
+Kitchen marks:
+
+READY
+
+Customer sees:
+
+✓ Your Order Is Ready
+
+Countdown disappears/stops.
+
+==================================================
+99. TEST SCENARIO — RESTAURANT PAUSED
+==================================================
+
+Customer has menu open.
+
+Owner pauses ordering.
+
+Customer can still:
+
+browse menu
+view cart
+
+Customer cannot:
+
+place new order.
+
+Existing orders continue.
+
+==================================================
+100. TEST SCENARIO — RESTAURANT CLOSED
+==================================================
+
+Restaurant closes.
+
+Customer opens menu.
+
+Menu remains visible.
+
+Customer sees:
+
+Restaurant Closed
+
+Add to Cart / Place Order behavior follows restaurant settings.
+
+==================================================
+101. TEST SCENARIO — ITEM PRICE CHANGE
+==================================================
+
+Customer has item in cart at:
+
+₹180
+
+Admin changes menu price to:
+
+₹220
+
+Customer attempts checkout.
+
+System revalidates.
+
+Customer sees:
+
+"Price updated from ₹180 to ₹220. Please review your cart."
+
+Do not silently submit ₹180.
+
+==================================================
+102. TEST SCENARIO — ITEM UNAVAILABLE
+==================================================
+
+Customer has:
+
+Paneer Tikka
+
+in cart.
+
+Admin marks it unavailable.
+
+Customer attempts checkout.
+
+System blocks order.
+
+Show:
+
+"Paneer Tikka is currently unavailable."
+
+Preserve remaining cart items.
+
+==================================================
+103. TEST SCENARIO — DOUBLE CLICK
+==================================================
+
+Customer taps:
+
+Place Order
+
+multiple times rapidly.
+
+Only ONE order should be created.
+
+==================================================
+104. TEST SCENARIO — SECURITY
+==================================================
+
+Customer must NOT be able to:
+
+view Restaurant B orders
+view Restaurant B analytics
+modify order total
+modify menu price
+modify staff
+modify settings
+access kitchen dashboard
+
+==================================================
+105. TEST SCENARIO — MOBILE
+==================================================
+
+Test complete flow on:
+
+320px
+375px
+390px
+414px
+
+Verify:
+
+Search
+Categories
+Item details
+Customization
+Cart
+Checkout
+Order tracking
+Countdown
+
+all work correctly.
+
+==================================================
+106. FINAL QUALITY CHECK
+==================================================
+
+Verify:
+
+1. Menu loads quickly.
+2. Restaurant branding works.
+3. Table context works.
+4. Search works.
+5. Category navigation works.
+6. Item details work.
+7. Variants work.
+8. Add-ons work.
+9. Required selections work.
+10. Special instructions work.
+11. Quantity works.
+12. Favorites work if implemented.
+13. Cart works.
+14. Cart persistence works.
+15. Cart editing works.
+16. Checkout works.
+17. Price revalidation works.
+18. Availability revalidation works.
+19. Restaurant status validation works.
+20. Double-order prevention works.
+21. Order confirmation works.
+22. Live tracking works.
+23. Preparing status works.
+24. Countdown works.
+25. Kitchen time increase works.
+26. Kitchen time decrease works.
+27. Ready status works.
+28. Completed status works.
+29. Cancelled status works.
+30. Customer receives real-time updates.
+31. Customer cannot access other orders.
+32. Customer cannot access admin data.
+33. No timer is written every second to Firestore.
+34. Mobile UI works.
+35. Desktop UI works.
+36. Accessibility is reasonable.
+37. Loading states work.
+38. Error states work.
+39. Offline state works.
+40. Existing Prompts 1–8 remain intact.
+41. No duplicate services are unnecessarily created.
+42. No insecure Firestore rules are introduced.
+43. No fake production analytics/data is created.
+44. No payment functionality is added.
+
+==================================================
+FINAL IMPLEMENTATION REQUIREMENT
+==================================================
+
+Actually implement this functionality in the existing project.
+
+Do NOT only describe the solution.
+
+Do NOT rebuild the application.
+
+Preserve everything from Prompts 1–8.
+
+At the end provide a concise summary of:
+
+- Files created/modified
+- Customer menu improvements
+- Search implementation
+- Category navigation
+- Item customization
+- Cart improvements
+- Checkout improvements
+- Order tracking
+- Countdown implementation
+- Kitchen/customer synchronization
+- Price validation
+- Availability validation
+- Security rule changes
+- Firestore indexes if required
+- Any Firebase configuration required
+- Any remaining issues
+
+The next and FINAL prompt will focus on:
+
+PRODUCTION HARDENING + SECURITY + PERFORMANCE + COMPLETE END-TO-END TESTING + DEPLOYMENT PREPARATION.
+
+Do not implement the final production/deployment module yet.

@@ -1,0 +1,119 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Global default-deny safety net
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isVerifiedUser() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isPlatformAdmin() {
+      return isVerifiedUser() &&
+        request.auth.token.email == 'harkiratcourse36@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string &&
+        id.size() >= 1 &&
+        id.size() <= 128 &&
+        id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Cross-service Firestore tenant membership verification (named Firestore database)
+    function staffDocPath(restaurantId) {
+      return /databases/ai-studio-4023e310-8e1a-4103-97d3-4c47450d12f0/documents/restaurants/$(restaurantId)/staff/$(request.auth.uid);
+    }
+
+    function isActiveStaffWithRole(restaurantId, allowedRoles) {
+      return isVerifiedUser() &&
+        isValidId(restaurantId) &&
+        firestore.exists(staffDocPath(restaurantId)) &&
+        firestore.get(staffDocPath(restaurantId)).data.status == 'ACTIVE' &&
+        firestore.get(staffDocPath(restaurantId)).data.role in allowedRoles;
+    }
+
+    function hasCustomPermission(restaurantId, permission) {
+      return isVerifiedUser() &&
+        isValidId(restaurantId) &&
+        firestore.exists(staffDocPath(restaurantId)) &&
+        firestore.get(staffDocPath(restaurantId)).data.status == 'ACTIVE' &&
+        firestore.get(staffDocPath(restaurantId)).data.role == 'STAFF' &&
+        ('customPermissions' in firestore.get(staffDocPath(restaurantId)).data) &&
+        (permission in firestore.get(staffDocPath(restaurantId)).data.customPermissions);
+    }
+
+    function canManageMenuAssets(restaurantId) {
+      return isPlatformAdmin() ||
+        isActiveStaffWithRole(restaurantId, ['OWNER', 'ADMIN', 'MANAGER']) ||
+        hasCustomPermission(restaurantId, 'edit_menu');
+    }
+
+    function canManageBrandingAssets(restaurantId) {
+      return isPlatformAdmin() ||
+        isActiveStaffWithRole(restaurantId, ['OWNER', 'ADMIN']);
+    }
+
+    function canAccessMenuScans(restaurantId) {
+      return isPlatformAdmin() ||
+        isActiveStaffWithRole(restaurantId, ['OWNER', 'ADMIN', 'MANAGER']) ||
+        hasCustomPermission(restaurantId, 'edit_menu');
+    }
+
+    function isSafeImageUpload(maxBytes) {
+      return request.resource != null &&
+        request.resource.size <= maxBytes &&
+        request.resource.contentType != null &&
+        request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    // Public menu item images (read-only for customers; write/delete strictly tenant-scoped)
+    match /restaurants/{restaurantId}/menu-items/{menuItemId}/{fileName} {
+      allow read: if isValidId(restaurantId) && isValidId(menuItemId);
+      allow write: if isValidId(menuItemId) &&
+        canManageMenuAssets(restaurantId) &&
+        isSafeImageUpload(5 * 1024 * 1024);
+      allow delete: if isValidId(menuItemId) && canManageMenuAssets(restaurantId);
+    }
+
+    // Public menu category images
+    match /restaurants/{restaurantId}/categories/{categoryId}/{fileName} {
+      allow read: if isValidId(restaurantId) && isValidId(categoryId);
+      allow write: if isValidId(categoryId) &&
+        canManageMenuAssets(restaurantId) &&
+        isSafeImageUpload(5 * 1024 * 1024);
+      allow delete: if isValidId(categoryId) && canManageMenuAssets(restaurantId);
+    }
+
+    // Public restaurant branding assets (logo and cover banner, strictly Owner/Admin write)
+    match /restaurants/{restaurantId}/branding/{assetType}/{fileName} {
+      allow read: if isValidId(restaurantId) && assetType in ['logo', 'cover'];
+      allow write: if assetType in ['logo', 'cover'] &&
+        canManageBrandingAssets(restaurantId) &&
+        isSafeImageUpload(5 * 1024 * 1024);
+      allow delete: if assetType in ['logo', 'cover'] && canManageBrandingAssets(restaurantId);
+    }
+
+    match /restaurants/{restaurantId}/branding/{fileName} {
+      allow read: if isValidId(restaurantId);
+      allow write: if canManageBrandingAssets(restaurantId) &&
+        isSafeImageUpload(5 * 1024 * 1024);
+      allow delete: if canManageBrandingAssets(restaurantId);
+    }
+
+    // Private AI menu scan source files (never public; strictly authorized restaurant staff)
+    match /restaurants/{restaurantId}/menu-scans/{scanId}/{fileName} {
+      allow read: if isValidId(scanId) && canAccessMenuScans(restaurantId);
+      allow write: if isValidId(scanId) &&
+        canAccessMenuScans(restaurantId) &&
+        request.resource != null &&
+        request.resource.size <= 12 * 1024 * 1024 &&
+        request.resource.contentType != null &&
+        request.resource.contentType.matches('(image/(jpeg|png|webp)|application/pdf)');
+      allow delete: if isValidId(scanId) && canAccessMenuScans(restaurantId);
+    }
+  }
+}

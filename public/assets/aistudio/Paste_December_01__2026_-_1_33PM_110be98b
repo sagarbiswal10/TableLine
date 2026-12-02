@@ -1,0 +1,1958 @@
+Continue working on the existing digital restaurant menu SaaS application created in Prompts 1–7.
+
+IMPORTANT:
+
+DO NOT rebuild the application.
+
+DO NOT remove, replace, or break any existing functionality.
+
+Preserve everything already implemented:
+
+- React + Vite
+- Firebase Authentication
+- Firebase Firestore
+- Firebase Storage
+- Multi-restaurant architecture
+- restaurantId isolation
+- Admin Portal
+- Customer Portal
+- Kitchen Portal
+- AI Menu Scanner
+- Menu Management
+- Categories
+- Menu Items
+- Variants
+- Add-ons
+- Branding
+- Theme Builder
+- Restaurant Settings
+- Business Hours
+- Restaurant Open/Closed status
+- Pause Ordering
+- Staff Management
+- Role-Based Access Control
+- Table Management
+- QR Codes
+- Customer Cart
+- Checkout
+- Order Creation
+- Admin Order Board
+- Kitchen Display System
+- Order Status Workflow
+- Preparation Timer
+- Preparation Time Adjustment
+- Customer Live Order Tracking
+
+Payments are still DEFERRED.
+
+Do NOT implement:
+
+- Razorpay
+- Stripe
+- UPI
+- Online payment gateway
+- Subscription billing
+
+Now implement:
+
+# ANALYTICS + RESTAURANT DASHBOARD + SALES REPORTS + ORDER REPORTS + MENU PERFORMANCE + RESTAURANT INSIGHTS
+
+==================================================
+1. OBJECTIVE
+==================================================
+
+Create a professional restaurant analytics system.
+
+The restaurant owner/admin should be able to understand:
+
+- Total sales
+- Total orders
+- Completed orders
+- Cancelled orders
+- Average order value
+- Popular menu items
+- Best-selling categories
+- Peak ordering hours
+- Daily performance
+- Weekly performance
+- Monthly performance
+- Order status performance
+- Kitchen performance
+- Customer ordering patterns
+- Table performance
+- Menu item performance
+
+All analytics must be based on REAL Firestore order data.
+
+DO NOT create fake analytics.
+
+==================================================
+2. ADMIN DASHBOARD
+==================================================
+
+Create or upgrade:
+
+/admin/dashboard
+
+This becomes the main restaurant dashboard.
+
+Add sidebar navigation:
+
+Dashboard
+Orders
+Kitchen
+Menu
+Tables
+Staff
+Analytics
+Settings
+
+Reuse the existing navigation system.
+
+Do not create duplicate navigation.
+
+==================================================
+3. DASHBOARD TOP SUMMARY
+==================================================
+
+At the top show KPI cards:
+
+Today's Sales
+
+Today's Orders
+
+Completed Orders
+
+Cancelled Orders
+
+Average Order Value
+
+Active Orders
+
+Example:
+
+Today's Sales
+₹18,450
+
+Orders
+42
+
+Completed
+36
+
+Cancelled
+2
+
+Average Order
+₹439
+
+Active
+4
+
+Use real Firestore data.
+
+==================================================
+4. DATE RANGE
+==================================================
+
+Create a reusable date range selector.
+
+Options:
+
+Today
+Yesterday
+Last 7 Days
+Last 30 Days
+This Month
+Last Month
+Custom Range
+
+Default:
+
+Today
+
+All dashboard analytics should respond to the selected range.
+
+==================================================
+5. DATE RANGE UX
+==================================================
+
+Example:
+
+Analytics
+
+[Today ▼]
+
+or:
+
+[Last 7 Days ▼]
+
+For Custom Range:
+
+Start Date
+End Date
+
+Apply
+
+Do not fetch unlimited historical data.
+
+==================================================
+6. SALES OVERVIEW
+==================================================
+
+Create a sales chart.
+
+Display:
+
+Revenue over time.
+
+For:
+
+Today:
+
+Hourly revenue
+
+For:
+
+Last 7 Days:
+
+Daily revenue
+
+For:
+
+Last 30 Days:
+
+Daily revenue
+
+For:
+
+Monthly:
+
+Daily or weekly aggregation depending on range.
+
+Use a clean responsive chart.
+
+==================================================
+7. ORDERS OVER TIME
+==================================================
+
+Create a second chart:
+
+Orders Over Time
+
+Display number of orders by:
+
+Hour
+Day
+Week
+
+depending on selected date range.
+
+Do not confuse:
+
+orders count
+
+with:
+
+revenue.
+
+They must be separate metrics.
+
+==================================================
+8. SALES VS PREVIOUS PERIOD
+==================================================
+
+Show comparison where appropriate.
+
+Example:
+
+Today's Sales
+
+₹18,450
+
+↑ 12.5%
+
+vs yesterday
+
+or:
+
+Last 7 Days
+
+₹1,24,500
+
+↑ 8.3%
+
+vs previous 7 days
+
+Calculate the percentage correctly.
+
+If previous period has zero sales:
+
+do not divide by zero.
+
+Display:
+
+"No previous-period data"
+
+==================================================
+9. AVERAGE ORDER VALUE
+==================================================
+
+Calculate:
+
+AOV = Valid Revenue / Valid Orders
+
+Display:
+
+Average Order Value
+
+Example:
+
+₹438
+
+Do not include cancelled orders in AOV.
+
+==================================================
+10. VALID REVENUE DEFINITION
+==================================================
+
+For analytics:
+
+Cancelled orders must NOT contribute to revenue.
+
+Completed orders should contribute to realized revenue.
+
+For operational sales reporting, allow the analytics layer to clearly distinguish:
+
+Gross Order Value
+Completed Revenue
+Cancelled Value
+
+Do not mix them.
+
+==================================================
+11. REVENUE SUMMARY
+==================================================
+
+Display:
+
+Gross Order Value
+Completed Revenue
+Cancelled Order Value
+
+Example:
+
+Gross Orders:
+₹25,400
+
+Completed Revenue:
+₹23,200
+
+Cancelled:
+₹2,200
+
+Make the definitions clear.
+
+==================================================
+12. ANALYTICS PAGE
+==================================================
+
+Create:
+
+/admin/analytics
+
+This should contain detailed analytics.
+
+Sections:
+
+1. Overview
+2. Sales
+3. Orders
+4. Menu Performance
+5. Customers
+6. Tables
+7. Kitchen Performance
+
+Use tabs where appropriate.
+
+==================================================
+13. SALES ANALYTICS
+==================================================
+
+Sales section should display:
+
+Total Revenue
+Completed Revenue
+Average Order Value
+Total Orders
+Completed Orders
+Cancelled Orders
+
+Charts:
+
+Revenue Trend
+Order Trend
+
+==================================================
+14. ORDER STATUS BREAKDOWN
+==================================================
+
+Show a breakdown:
+
+PENDING
+CONFIRMED
+PREPARING
+READY
+COMPLETED
+CANCELLED
+
+For historical analytics:
+
+focus primarily on completed/cancelled outcomes.
+
+For current operational status:
+
+show active order counts separately.
+
+Do not confuse historical status with current active status.
+
+==================================================
+15. STATUS DISTRIBUTION
+==================================================
+
+Create a visual chart:
+
+Completed
+Cancelled
+Other
+
+Example:
+
+Completed: 88%
+Cancelled: 7%
+Other: 5%
+
+Use actual data.
+
+==================================================
+16. MENU PERFORMANCE
+==================================================
+
+Create:
+
+Menu Performance
+
+Display:
+
+Top Selling Items
+
+Example:
+
+1. Paneer Tikka — 84 sold
+2. Butter Chicken — 71 sold
+3. Masala Dosa — 62 sold
+4. Veg Biryani — 51 sold
+
+For each item show:
+
+Item Name
+Quantity Sold
+Revenue Generated
+Average Selling Price
+
+==================================================
+17. ITEM REVENUE
+==================================================
+
+For each menu item:
+
+itemRevenue =
+quantitySold × price snapshot
+
+IMPORTANT:
+
+Use the price stored in the order item snapshot.
+
+Do NOT use the current menu price for historical orders.
+
+This ensures analytics remain accurate after menu price changes.
+
+==================================================
+18. BEST SELLING ITEM
+==================================================
+
+Show:
+
+#1 Best Selling Item
+
+Example:
+
+Paneer Tikka
+
+84 sold
+
+₹12,600 revenue
+
+==================================================
+19. TOP 5 ITEMS
+==================================================
+
+Dashboard should show:
+
+Top 5 Selling Items
+
+Allow:
+
+View All
+
+to open full menu performance analytics.
+
+==================================================
+20. LOW PERFORMANCE ITEMS
+==================================================
+
+Create:
+
+Low Performing Items
+
+Identify items with:
+
+low quantity sold
+or
+low revenue
+
+Do not label an item "bad" based on arbitrary assumptions.
+
+Use neutral wording:
+
+"Low Sales"
+
+or:
+
+"Needs Attention"
+
+==================================================
+21. CATEGORY PERFORMANCE
+==================================================
+
+Analyze categories.
+
+Example:
+
+Starters
+₹32,500
+
+Main Course
+₹54,800
+
+Beverages
+₹18,400
+
+Desserts
+₹12,200
+
+Display:
+
+Category
+Orders/Items Sold
+Revenue
+Revenue %
+
+==================================================
+22. CATEGORY REVENUE CHART
+==================================================
+
+Create a visual chart showing:
+
+Revenue by Category.
+
+Use actual order item category snapshots if available.
+
+IMPORTANT:
+
+If category information is not currently stored inside order item snapshots:
+
+update order creation carefully so future orders store:
+
+categoryId
+categoryName
+
+Do not modify old orders incorrectly.
+
+==================================================
+23. PEAK ORDER HOURS
+==================================================
+
+Create:
+
+Peak Ordering Hours
+
+Example:
+
+12 PM – 1 PM
+32 orders
+
+7 PM – 8 PM
+48 orders
+
+8 PM – 9 PM
+55 orders
+
+Use restaurant timezone.
+
+Do not use customer's browser timezone.
+
+==================================================
+24. BUSIEST HOUR
+==================================================
+
+Show:
+
+Busiest Hour
+
+Example:
+
+8 PM – 9 PM
+
+55 orders
+
+This should be based on actual order creation time.
+
+==================================================
+25. BUSIEST DAY
+==================================================
+
+Show:
+
+Busiest Day
+
+Example:
+
+Saturday
+
+186 orders
+
+Use selected date range.
+
+==================================================
+26. TABLE PERFORMANCE
+==================================================
+
+Analyze tables.
+
+Display:
+
+Table Number
+Orders
+Revenue
+Average Order Value
+
+Example:
+
+Table 7
+24 orders
+₹18,450
+₹769 AOV
+
+==================================================
+27. TOP PERFORMING TABLE
+==================================================
+
+Show:
+
+Top Table by Revenue
+
+Example:
+
+Table 7
+
+₹18,450
+
+Do not interpret this as customer quality or profitability.
+
+It is simply order revenue attributed to the table.
+
+==================================================
+28. CUSTOMER ANALYTICS
+==================================================
+
+Use the customer information already captured in orders.
+
+Display:
+
+Total Customers
+
+Repeat Customers
+
+New Customers
+
+Average Orders per Customer
+
+IMPORTANT:
+
+Do not require customers to create accounts.
+
+Use available customer identifiers such as phone number where appropriate.
+
+==================================================
+29. CUSTOMER PRIVACY
+==================================================
+
+Do not expose customer phone numbers in analytics charts.
+
+Do not display a customer list unnecessarily.
+
+Analytics should use aggregated data.
+
+Do not expose sensitive customer information.
+
+==================================================
+30. REPEAT CUSTOMER LOGIC
+==================================================
+
+A repeat customer means:
+
+the same normalized customer identifier has placed more than one valid order within the selected analytics period or historical period, depending on the metric definition.
+
+Clearly label which definition is being used.
+
+Do not create duplicate customers because of:
+
+different phone formatting.
+
+Normalize phone numbers consistently.
+
+==================================================
+31. CUSTOMER ORDER VALUE
+==================================================
+
+Display:
+
+Average Customer Order Value
+
+and optionally:
+
+Average Orders per Customer
+
+Use valid orders.
+
+Exclude cancelled orders from these metrics.
+
+==================================================
+32. KITCHEN PERFORMANCE
+==================================================
+
+Create a Kitchen Performance section.
+
+Display:
+
+Average Preparation Time
+Orders Completed
+Orders Cancelled
+Orders Marked Ready
+Preparation Time Variance
+
+Use:
+
+preparationStartedAt
+estimatedReadyAt
+ready timestamp
+
+where available.
+
+==================================================
+33. ACTUAL PREPARATION TIME
+==================================================
+
+If:
+
+preparationStartedAt
+
+and:
+
+readyAt
+
+exist:
+
+actualPreparationMinutes =
+readyAt - preparationStartedAt
+
+Calculate average actual preparation time.
+
+Do NOT assume the originally estimated time equals actual time.
+
+==================================================
+34. ESTIMATED VS ACTUAL
+==================================================
+
+Compare:
+
+Estimated Preparation Time
+
+vs
+
+Actual Preparation Time
+
+Example:
+
+Average Estimated:
+18 min
+
+Average Actual:
+21 min
+
+Variance:
++3 min
+
+If required fields do not exist on historical orders:
+
+show:
+
+"Data available for newer orders only"
+
+Do not fabricate historical values.
+
+==================================================
+35. ON-TIME PERFORMANCE
+==================================================
+
+Calculate:
+
+On-time orders
+
+based on whether:
+
+readyAt <= estimatedReadyAt
+
+Display:
+
+On Time
+Late
+
+Example:
+
+On-time preparation:
+82%
+
+==================================================
+36. PREPARATION DELAY
+==================================================
+
+Display:
+
+Average Delay
+
+Example:
+
++3 min
+
+Only calculate when both:
+
+readyAt
+
+and:
+
+estimatedReadyAt
+
+exist.
+
+==================================================
+37. ACTIVE ORDERS DASHBOARD
+==================================================
+
+Dashboard should also show current live operational orders:
+
+Pending
+Confirmed
+Preparing
+Ready
+
+These are NOT date-range historical metrics.
+
+Use real-time listeners.
+
+==================================================
+38. LIVE ACTIVE ORDERS
+==================================================
+
+Example:
+
+Active Orders
+
+PENDING 3
+PREPARING 4
+READY 2
+
+Clicking a status should navigate to:
+
+/admin/orders
+
+with appropriate filter.
+
+==================================================
+39. LIVE KITCHEN STATUS
+==================================================
+
+Show:
+
+Preparing Now
+
+4 Orders
+
+Average Time Remaining
+
+12 min
+
+This should use active PREPARING orders.
+
+Do not write timer values to Firestore every second.
+
+==================================================
+40. RECENT ORDERS
+==================================================
+
+Dashboard should show:
+
+Recent Orders
+
+Example:
+
+#1042
+Table 7
+₹560
+Preparing
+2 min ago
+
+#1041
+Table 3
+₹840
+Completed
+5 min ago
+
+Show approximately 5–10 recent orders.
+
+Provide:
+
+View All Orders
+
+==================================================
+41. QUICK ACTIONS
+==================================================
+
+Dashboard should include:
+
+Add Menu Item
+View Orders
+Open Kitchen
+Manage Tables
+Pause Ordering
+View Analytics
+
+Only show actions allowed by current user role.
+
+==================================================
+42. RESTAURANT STATUS
+==================================================
+
+Dashboard should prominently show:
+
+OPEN
+CLOSED
+PAUSED
+
+Use the status system from Prompt 7.
+
+Do NOT create another restaurant status system.
+
+==================================================
+43. QUICK PAUSE CONTROL
+==================================================
+
+If user has permission:
+
+show:
+
+Pause Ordering
+
+or:
+
+Resume Ordering
+
+Reuse Prompt 7 functionality.
+
+Do not duplicate the logic.
+
+==================================================
+44. DASHBOARD DATE/TIME
+==================================================
+
+Analytics calculations must use:
+
+restaurant timezone.
+
+Default:
+
+Asia/Kolkata
+
+Do not use browser timezone for business reporting.
+
+==================================================
+45. FIRESTORE QUERY STRATEGY
+==================================================
+
+IMPORTANT:
+
+Do not download every order for every dashboard request if the restaurant has thousands of orders.
+
+Use efficient queries.
+
+At minimum:
+
+restaurantId
+createdAt
+
+and date boundaries.
+
+Use pagination where appropriate.
+
+==================================================
+46. ANALYTICS SCALABILITY
+==================================================
+
+Design the system so it can scale.
+
+For smaller restaurants:
+
+real-time/query-based calculations are acceptable.
+
+For larger datasets:
+
+prepare the architecture for aggregated analytics documents.
+
+Do not build a system that requires downloading 100,000 orders to calculate one KPI.
+
+==================================================
+47. AGGREGATED ANALYTICS
+==================================================
+
+Where practical, create a structure such as:
+
+restaurants/{restaurantId}/analytics/daily/{date}
+
+or an equivalent scalable structure.
+
+Possible daily fields:
+
+date
+orderCount
+completedOrders
+cancelledOrders
+grossOrderValue
+completedRevenue
+cancelledValue
+itemQuantity
+categoryRevenue
+hourlyOrders
+hourlyRevenue
+
+Do not create unnecessary duplicate data if the current architecture already has an analytics aggregation mechanism.
+
+==================================================
+48. ANALYTICS UPDATE STRATEGY
+==================================================
+
+Analytics can be updated when:
+
+an order is created
+an order is completed
+an order is cancelled
+
+Do not update analytics every second for preparation timers.
+
+Preparation timer data should remain separate.
+
+==================================================
+49. HISTORICAL DATA
+==================================================
+
+Do not modify old orders simply to create fake analytics.
+
+If some historical fields are missing:
+
+calculate what is possible.
+
+Clearly indicate:
+
+"Some metrics are available only for orders created after analytics tracking was enabled."
+
+==================================================
+50. REVENUE CALCULATION
+==================================================
+
+Use order totals according to the existing order structure.
+
+Do not recalculate historical totals from current menu prices.
+
+Use:
+
+order.total
+
+and item price snapshots where item-level analytics are required.
+
+==================================================
+51. TAX AND SERVICE CHARGE
+==================================================
+
+Analytics should be able to distinguish:
+
+Subtotal
+Tax
+Service Charge
+Total
+
+Do not count tax/service charge twice.
+
+Display:
+
+Revenue
+
+according to the chosen reporting definition.
+
+Clearly label:
+
+Order Total
+
+versus:
+
+Net/Completed Revenue
+
+if both are shown.
+
+==================================================
+52. CANCELLED ORDERS
+==================================================
+
+Cancelled orders should be separately tracked.
+
+Display:
+
+Cancelled Orders
+Cancelled Value
+
+Do not count cancelled value as completed revenue.
+
+==================================================
+53. EXPORT REPORT
+==================================================
+
+Add:
+
+Export Report
+
+button.
+
+Support CSV export for:
+
+Orders
+Sales
+Menu Performance
+
+The export should respect:
+
+selected date range
+restaurant
+filters
+
+Do not export data from another restaurant.
+
+==================================================
+54. REPORT COLUMNS
+==================================================
+
+Orders CSV:
+
+Order Number
+Date
+Time
+Table
+Customer
+Items
+Subtotal
+Tax
+Service Charge
+Total
+Status
+
+Sales report:
+
+Date
+Orders
+Completed Orders
+Cancelled Orders
+Gross Value
+Completed Revenue
+Cancelled Value
+Average Order Value
+
+Menu report:
+
+Item
+Category
+Quantity Sold
+Revenue
+Average Price
+
+==================================================
+55. PRINT REPORT
+==================================================
+
+Allow:
+
+Print Report
+
+Use a clean print-friendly layout.
+
+Do not include navigation/sidebar.
+
+==================================================
+56. ANALYTICS FILTERS
+==================================================
+
+Analytics should support:
+
+Date Range
+Order Status
+Category
+Menu Item
+
+Where relevant.
+
+Do not create filters that require expensive full-database scans.
+
+==================================================
+57. TOP ITEMS FILTER
+==================================================
+
+Allow:
+
+Top 5
+Top 10
+Top 20
+
+for menu performance.
+
+Default:
+
+Top 5
+
+==================================================
+58. REVENUE TREND TOOLTIP
+==================================================
+
+Charts should provide useful hover/tap details.
+
+Example:
+
+18 Dec
+Orders: 48
+Revenue: ₹24,560
+
+Do not overload the chart with unnecessary information.
+
+==================================================
+59. EMPTY STATES
+==================================================
+
+If restaurant has no orders:
+
+show:
+
+"No order data yet."
+
+Provide helpful action:
+
+"Once customers place orders, your analytics will appear here."
+
+Do not show:
+
+₹0
+
+everywhere without explanation.
+
+==================================================
+60. ERROR STATES
+==================================================
+
+If analytics query fails:
+
+show:
+
+"Unable to load analytics."
+
+Provide:
+
+Retry
+
+Do not expose raw Firebase errors.
+
+==================================================
+61. LOADING STATES
+==================================================
+
+Use skeleton loaders for:
+
+KPI cards
+Charts
+Tables
+
+Avoid a blank white screen.
+
+==================================================
+62. DASHBOARD RESPONSIVENESS
+==================================================
+
+Support:
+
+320px
+375px
+390px
+414px
+768px
+1024px
+1440px+
+
+Mobile:
+
+Stack KPI cards.
+
+Charts should be horizontally scrollable only when necessary.
+
+Do not make the entire page horizontally scroll.
+
+==================================================
+63. DESKTOP LAYOUT
+==================================================
+
+Desktop dashboard should have:
+
+KPI row
+
+Revenue chart
+Orders chart
+
+Then:
+
+Top Items
+Category Performance
+
+Then:
+
+Peak Hours
+Kitchen Performance
+
+Then:
+
+Recent Orders
+
+Use the existing design system.
+
+==================================================
+64. ROLE-BASED ANALYTICS ACCESS
+==================================================
+
+OWNER:
+
+Full analytics.
+
+ADMIN:
+
+Full operational analytics.
+
+MANAGER:
+
+Operational analytics.
+
+KITCHEN:
+
+Only kitchen-related analytics if permitted.
+
+STAFF:
+
+Only explicitly permitted analytics.
+
+Do not expose revenue information to kitchen staff unless the permission allows it.
+
+==================================================
+65. PERMISSION SYSTEM
+==================================================
+
+Add permissions:
+
+view_analytics
+view_sales
+view_menu_performance
+view_customer_analytics
+view_kitchen_analytics
+export_reports
+
+Integrate with the permission system from Prompt 7.
+
+Do not create a second role system.
+
+==================================================
+66. FIRESTORE SECURITY
+==================================================
+
+All analytics documents must remain restaurant-scoped.
+
+Restaurant A:
+
+cannot read Restaurant B analytics.
+
+Never use:
+
+allow read, write: if true;
+
+Customers should not access admin analytics.
+
+==================================================
+67. ANALYTICS SERVICE
+==================================================
+
+Create/reuse:
+
+services/analyticsService.js
+
+Functions should include concepts such as:
+
+getDashboardSummary()
+getSalesAnalytics()
+getOrderAnalytics()
+getMenuPerformance()
+getCategoryPerformance()
+getCustomerAnalytics()
+getTablePerformance()
+getKitchenPerformance()
+getPeakHours()
+exportOrdersReport()
+
+Do not put analytics calculations directly into large React components.
+
+==================================================
+68. ANALYTICS HOOKS
+==================================================
+
+Create:
+
+useDashboardAnalytics()
+useSalesAnalytics()
+useMenuAnalytics()
+useKitchenAnalytics()
+useCustomerAnalytics()
+
+Avoid unnecessary duplicate Firestore requests.
+
+==================================================
+69. COMPONENTS
+==================================================
+
+Create/reuse:
+
+components/admin/dashboard/KpiCard
+components/admin/dashboard/SalesChart
+components/admin/dashboard/OrdersChart
+components/admin/dashboard/RecentOrders
+components/admin/dashboard/QuickActions
+components/admin/dashboard/ActiveOrders
+
+Analytics:
+
+components/admin/analytics/AnalyticsHeader
+components/admin/analytics/SalesOverview
+components/admin/analytics/OrderAnalytics
+components/admin/analytics/MenuPerformance
+components/admin/analytics/CategoryPerformance
+components/admin/analytics/PeakHours
+components/admin/analytics/TablePerformance
+components/admin/analytics/KitchenPerformance
+components/admin/analytics/CustomerAnalytics
+components/admin/analytics/ReportTable
+components/admin/analytics/DateRangeSelector
+
+Reuse existing components where possible.
+
+==================================================
+70. CHART LIBRARY
+==================================================
+
+If a chart library already exists in the project:
+
+reuse it.
+
+Do not install multiple chart libraries.
+
+If no chart library exists:
+
+use a lightweight suitable React chart library or implement simple charts with the existing stack.
+
+Keep the UI fast.
+
+==================================================
+71. DATA ACCURACY
+==================================================
+
+Every KPI must have a clear formula.
+
+Examples:
+
+Total Orders:
+
+count of valid orders in selected range.
+
+Completed Revenue:
+
+sum of total for completed orders.
+
+Average Order Value:
+
+completed revenue / completed orders.
+
+Cancelled Value:
+
+sum of totals for cancelled orders.
+
+Do not silently use different formulas in different places.
+
+==================================================
+72. ANALYTICS DEFINITIONS
+==================================================
+
+Add subtle information/tooltips explaining important metrics.
+
+For example:
+
+Average Order Value:
+"Completed revenue divided by completed orders."
+
+On-Time Preparation:
+"Orders marked ready at or before their estimated ready time."
+
+This prevents confusion for restaurant owners.
+
+==================================================
+73. MENU PRICE CHANGES
+==================================================
+
+Historical analytics must remain accurate if menu prices change.
+
+Example:
+
+Paneer Tikka:
+
+Old price:
+₹180
+
+New price:
+₹220
+
+Old orders must continue showing:
+
+₹180
+
+Do not recalculate them using ₹220.
+
+==================================================
+74. MENU ITEM DELETION
+==================================================
+
+If a menu item is deleted:
+
+historical analytics must remain readable.
+
+Use order item snapshots.
+
+Do not make historical analytics depend on the current menu item document.
+
+==================================================
+75. CATEGORY DELETION
+==================================================
+
+If a category is deleted:
+
+historical reports should still show the category name from the order snapshot where available.
+
+Do not break historical reports.
+
+==================================================
+76. ORDER TIMESTAMP
+==================================================
+
+Use:
+
+createdAt
+
+from the order.
+
+Analytics date boundaries must be converted correctly using:
+
+restaurant timezone.
+
+==================================================
+77. LIVE VS HISTORICAL DATA
+==================================================
+
+Clearly separate:
+
+LIVE OPERATIONS
+
+from:
+
+HISTORICAL ANALYTICS
+
+For example:
+
+Active Orders:
+real-time
+
+Today's Revenue:
+analytics query/aggregation
+
+Do not make the entire dashboard depend on real-time listeners.
+
+==================================================
+78. PERFORMANCE
+==================================================
+
+Avoid:
+
+- Multiple duplicate Firestore listeners
+- Full collection reads
+- Recalculating every KPI separately from the same orders
+- Writing analytics every second
+- Loading unnecessary historical data
+
+Where possible:
+
+fetch a suitable dataset once and derive multiple metrics locally.
+
+==================================================
+79. SECURITY
+==================================================
+
+Never expose:
+
+Firebase service account credentials
+private keys
+API secrets
+
+Never allow customer access to:
+
+sales
+revenue
+staff performance
+analytics documents
+
+==================================================
+80. TEST DATA
+==================================================
+
+Do NOT permanently insert fake orders into the production database.
+
+If temporary development data is required:
+
+use a clearly isolated development/test mechanism.
+
+Do not pollute real restaurant analytics.
+
+==================================================
+81. TEST SCENARIO
+==================================================
+
+Use real existing orders if available.
+
+Test:
+
+Today:
+
+10 orders
+8 completed
+1 cancelled
+1 preparing
+
+Verify:
+
+Total Orders = 10
+
+Completed = 8
+
+Cancelled = 1
+
+Active = 1
+
+Completed Revenue excludes cancelled order.
+
+==================================================
+82. TEST MENU PERFORMANCE
+==================================================
+
+If orders contain:
+
+Paneer Tikka:
+10 sold
+₹180 each
+
+Butter Naan:
+20 sold
+₹60 each
+
+Analytics should calculate:
+
+Paneer Tikka:
+10 units
+₹1,800 revenue
+
+Butter Naan:
+20 units
+₹1,200 revenue
+
+Do not use current menu price if it has changed.
+
+==================================================
+83. TEST DATE RANGE
+==================================================
+
+Select:
+
+Last 7 Days
+
+Verify:
+
+Only orders in the selected date range are included.
+
+Select:
+
+Yesterday
+
+Verify:
+
+Today's orders disappear from the historical range.
+
+Select:
+
+Today
+
+Verify:
+
+Only today's date is included according to:
+
+Asia/Kolkata
+
+==================================================
+84. TEST COMPARISON
+==================================================
+
+If:
+
+Current period:
+₹10,000
+
+Previous period:
+₹8,000
+
+Display:
+
++25%
+
+If previous period:
+
+₹0
+
+display:
+
+"No previous-period data"
+
+Do not display Infinity.
+
+==================================================
+85. TEST KITCHEN ANALYTICS
+==================================================
+
+Order:
+
+preparationStartedAt:
+10:00
+
+readyAt:
+10:18
+
+estimatedReadyAt:
+10:15
+
+Actual:
+18 minutes
+
+Estimated:
+15 minutes
+
+Delay:
+3 minutes
+
+This should be reflected correctly.
+
+==================================================
+86. TEST TABLE ANALYTICS
+==================================================
+
+Table 7:
+
+5 completed orders
+
+Total:
+
+₹4,000
+
+Display:
+
+Orders:
+5
+
+Revenue:
+₹4,000
+
+AOV:
+₹800
+
+==================================================
+87. TEST RESTAURANT ISOLATION
+==================================================
+
+Restaurant A analytics must only contain:
+
+Restaurant A orders.
+
+Restaurant B analytics must only contain:
+
+Restaurant B orders.
+
+Test this using Firebase Security Rules.
+
+==================================================
+88. TEST ROLE RESTRICTIONS
+==================================================
+
+Kitchen user:
+
+Can access kitchen analytics if permitted.
+
+Kitchen user:
+
+Cannot access sales/revenue analytics unless explicitly permitted.
+
+Manager:
+
+Can access operational analytics.
+
+Owner:
+
+Can access everything.
+
+==================================================
+89. TEST EXPORT
+==================================================
+
+Export:
+
+Today
+
+Orders
+
+Verify CSV contains only today's restaurant orders.
+
+Verify no other restaurant data appears.
+
+==================================================
+90. FINAL QUALITY CHECK
+==================================================
+
+Test:
+
+1. Dashboard loads.
+2. KPI cards use real data.
+3. Date filters work.
+4. Sales chart works.
+5. Orders chart works.
+6. Period comparison works.
+7. AOV works.
+8. Completed revenue works.
+9. Cancelled value works.
+10. Menu performance works.
+11. Category performance works.
+12. Peak hours works.
+13. Busiest day works.
+14. Table performance works.
+15. Customer analytics works.
+16. Kitchen analytics works.
+17. Estimated vs actual preparation works.
+18. On-time preparation works.
+19. Recent orders work.
+20. Active orders work.
+21. Restaurant status works.
+22. Quick actions work.
+23. Role permissions work.
+24. Restaurant isolation works.
+25. Export works.
+26. Print works.
+27. Empty states work.
+28. Error states work.
+29. Loading states work.
+30. Mobile layout works.
+31. Tablet layout works.
+32. Desktop layout works.
+33. Historical menu price changes do not break analytics.
+34. Deleted menu items do not break historical reports.
+35. Deleted categories do not break historical reports.
+36. No fake production data is created.
+37. No full unlimited Firestore reads are introduced.
+38. No duplicate analytics systems are created.
+39. No insecure Firestore rules are introduced.
+40. Existing Prompts 1–7 functionality remains intact.
+
+==================================================
+FINAL IMPLEMENTATION REQUIREMENT
+==================================================
+
+Actually implement this module in the existing project.
+
+Do NOT only explain the architecture.
+
+Do NOT rebuild the application.
+
+Preserve everything from Prompts 1–7.
+
+At the end provide a concise summary of:
+
+- Files created/modified
+- Dashboard implementation
+- Analytics implementation
+- KPI formulas
+- Sales reporting
+- Menu performance
+- Category analytics
+- Peak-hour analytics
+- Table analytics
+- Customer analytics
+- Kitchen performance analytics
+- Date filtering
+- Export functionality
+- Firestore queries
+- Aggregated analytics structure if implemented
+- Security rule changes
+- Required Firestore indexes
+- Any Firebase configuration required
+- Any remaining issues
+
+The next prompt will focus on:
+
+ADVANCED CUSTOMER EXPERIENCE + DIGITAL MENU UX + SEARCH + FAVORITES + ITEM CUSTOMIZATION + CART UX + ORDER TRACKING POLISH.
+
+Do not implement that module yet.

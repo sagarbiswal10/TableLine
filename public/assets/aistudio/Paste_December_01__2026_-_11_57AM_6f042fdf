@@ -1,0 +1,2131 @@
+Continue working on the existing digital restaurant menu SaaS application created in Prompts 1, 2, 3, 4, and 5.
+
+IMPORTANT:
+
+DO NOT rebuild the application.
+
+DO NOT remove or break any existing functionality.
+
+Preserve everything already implemented:
+
+- React + Vite
+- Firebase Authentication
+- Firebase Firestore
+- Firebase Storage
+- Restaurant multi-tenant architecture
+- restaurantId isolation
+- Admin Portal
+- Customer Portal
+- Kitchen Portal foundation
+- Restaurant management
+- Menu management
+- AI Menu Scanner
+- Branding
+- Theme Builder
+- Customer Digital Menu
+- Table Management
+- Unique QR Codes
+- Table Context
+- Customer Cart
+- Checkout
+- Secure Order Creation
+- Order Confirmation
+- Order Firestore structure
+
+Now implement:
+
+# ADMIN ORDER MANAGEMENT + KITCHEN DISPLAY SYSTEM + LIVE ORDER STATUS + PREPARATION TIMER
+
+This prompt must implement the complete workflow:
+
+CUSTOMER
+↓
+Places Order
+↓
+PENDING
+↓
+KITCHEN / ADMIN RECEIVES ORDER
+↓
+ACCEPT
+↓
+CONFIRMED
+↓
+SET PREPARATION TIME
+↓
+PREPARING
+↓
+LIVE COUNTDOWN FOR CUSTOMER
+↓
+READY
+↓
+COMPLETED
+
+Also support:
+
+PENDING
+↓
+REJECT
+↓
+CANCELLED
+
+==================================================
+1. CORE OBJECTIVE
+==================================================
+
+Build a professional restaurant order management system.
+
+There will be two operational interfaces:
+
+ADMIN ORDER BOARD
+and
+KITCHEN DISPLAY SYSTEM
+
+Both must use the same real-time Firestore order data.
+
+The kitchen should be able to process orders without needing to navigate through the entire admin dashboard.
+
+==================================================
+2. ADMIN ORDERS ROUTE
+==================================================
+
+Create:
+
+/admin/orders
+
+Add sidebar navigation:
+
+Orders
+
+Show a pending order badge when there are new PENDING orders.
+
+Example:
+
+Orders
+● 4
+
+The badge must use real Firestore data.
+
+Do not use fake counters.
+
+==================================================
+3. KITCHEN ROUTE
+==================================================
+
+Create:
+
+/admin/kitchen
+
+This should be optimized specifically for kitchen staff.
+
+Kitchen view should be:
+
+- Full-screen friendly
+- High visibility
+- Simple
+- Fast
+- Touch friendly
+- Easy to operate from a tablet/desktop
+- Minimal unnecessary information
+
+==================================================
+4. ORDER STATUS FLOW
+==================================================
+
+Implement exactly:
+
+PENDING
+↓
+CONFIRMED
+↓
+PREPARING
+↓
+READY
+↓
+COMPLETED
+
+Alternative:
+
+PENDING
+↓
+CANCELLED
+
+Allowed actions:
+
+PENDING:
+Accept
+Reject
+
+CONFIRMED:
+Start Preparing
+
+PREPARING:
+Mark Ready
+
+READY:
+Complete
+
+Do not allow invalid transitions.
+
+==================================================
+5. PENDING ORDER
+==================================================
+
+When customer places an order:
+
+status:
+
+PENDING
+
+The order should immediately appear in:
+
+/admin/orders
+
+and:
+
+/admin/kitchen
+
+using real-time Firestore listeners.
+
+Do NOT require manual refresh.
+
+==================================================
+6. NEW ORDER ALERT
+==================================================
+
+When a new PENDING order arrives:
+
+show a visual alert.
+
+Example:
+
+NEW ORDER
+
+Optionally play a notification sound.
+
+Provide an admin/kitchen setting to enable/disable sound.
+
+Do not continuously play sound for already-seen orders.
+
+Prevent notification spam.
+
+==================================================
+7. ORDER BOARD
+==================================================
+
+Admin order board should contain columns:
+
+PENDING
+CONFIRMED
+PREPARING
+READY
+
+Use a Kanban-style interface on desktop.
+
+Each order should automatically move to the appropriate column when its status changes.
+
+Do not duplicate the same order in multiple columns.
+
+==================================================
+8. ORDER CARD
+==================================================
+
+Each order card should show:
+
+Order Number
+Table Number
+Customer Name
+Number of Items
+Total
+Order Time
+Current Status
+
+Example:
+
+#1042
+
+Table 7
+
+Rahul
+
+3 Items
+
+₹560
+
+2 min ago
+
+PENDING
+
+==================================================
+9. PENDING ORDER ACTIONS
+==================================================
+
+For PENDING orders show:
+
+[ACCEPT]
+[REJECT]
+
+Accept:
+
+PENDING
+→
+CONFIRMED
+
+Reject:
+
+PENDING
+→
+CANCELLED
+
+Reject should require confirmation.
+
+Example:
+
+"Are you sure you want to reject Order #1042?"
+
+==================================================
+10. CONFIRMED ORDER
+==================================================
+
+Once accepted:
+
+status:
+
+CONFIRMED
+
+The order should move automatically from:
+
+PENDING
+
+to:
+
+CONFIRMED
+
+The customer should see:
+
+"Order accepted"
+
+but the detailed preparation countdown should NOT start yet.
+
+==================================================
+11. START PREPARING
+==================================================
+
+When kitchen is ready to start cooking:
+
+click:
+
+Start Preparing
+
+Open a preparation-time dialog.
+
+==================================================
+12. PREPARATION TIME SELECTOR
+==================================================
+
+This is a critical feature.
+
+The kitchen must be able to customize preparation time.
+
+Provide quick options:
+
+5 min
+10 min
+15 min
+20 min
+25 min
+30 min
+45 min
+60 min
+
+Also provide:
+
+Custom Time
+
+where kitchen can enter:
+
+1–180 minutes
+
+Do not restrict kitchen to only preset times.
+
+==================================================
+13. PREPARATION TIME UI
+==================================================
+
+Example:
+
+Start Preparing Order #1042
+
+Estimated preparation time:
+
+[ 5 min ]
+[ 10 min ]
+[ 15 min ]
+[ 20 min ]
+[ 30 min ]
+
+Custom:
+
+[ 18 ] minutes
+
+Buttons:
+
+Cancel
+Start Preparing
+
+==================================================
+14. PREPARATION TIME VALIDATION
+==================================================
+
+Allow:
+
+1 to 180 minutes
+
+Reject:
+
+0
+negative values
+decimal values
+unreasonably large values
+
+Show clear validation.
+
+==================================================
+15. START PREPARING ACTION
+==================================================
+
+When kitchen confirms:
+
+set:
+
+status = "PREPARING"
+
+set:
+
+preparationTimeMinutes = selected value
+
+set:
+
+preparationStartedAt = Firebase server timestamp
+
+set:
+
+estimatedReadyAt = preparationStartedAt + preparationTimeMinutes
+
+set:
+
+updatedAt = server timestamp
+
+IMPORTANT:
+
+Use trusted server-side timestamp logic.
+
+Do not rely only on the kitchen browser clock.
+
+==================================================
+16. PREPARATION TIMER
+==================================================
+
+The order card in Kitchen should show:
+
+PREPARING
+
+18:42 remaining
+
+The timer must update continuously.
+
+Do NOT refresh the page every second.
+
+Use a client-side countdown calculated from:
+
+estimatedReadyAt
+
+==================================================
+17. TIMER CALCULATION
+==================================================
+
+The countdown should calculate:
+
+remaining = estimatedReadyAt - currentTime
+
+Display:
+
+MM:SS
+
+Examples:
+
+20:00
+19:59
+19:58
+
+When less than one minute:
+
+00:59
+00:58
+
+==================================================
+18. TIMER STATUS
+==================================================
+
+When remaining time is:
+
+greater than 5 minutes:
+
+Normal countdown
+
+5 minutes or less:
+
+show visual warning state
+
+1 minute or less:
+
+show urgent state
+
+Do not rely only on color.
+
+Also display text such as:
+
+"Almost ready"
+
+==================================================
+19. TIMER REACHES ZERO
+==================================================
+
+When countdown reaches:
+
+00:00
+
+DO NOT automatically change:
+
+PREPARING
+→
+READY
+
+Instead show:
+
+"Preparation time reached"
+
+and provide:
+
+[MARK READY]
+
+The kitchen should manually confirm readiness.
+
+This prevents the system from incorrectly declaring food ready.
+
+==================================================
+20. CUSTOMER COUNTDOWN
+==================================================
+
+This is one of the most important requirements.
+
+The customer order page:
+
+/order/:orderId
+
+must automatically update when the kitchen starts preparing.
+
+When:
+
+status = PREPARING
+
+show:
+
+"Your order is being prepared"
+
+and:
+
+Estimated preparation time
+
+Live countdown
+
+Example:
+
+Your food is being prepared.
+
+Estimated ready in:
+
+14:32
+
+The countdown must update automatically.
+
+==================================================
+21. CUSTOMER TIMER SOURCE
+==================================================
+
+Customer timer must use:
+
+estimatedReadyAt
+
+from the Firestore order.
+
+Do NOT use:
+
+customer device start time
+
+Do NOT start a new timer locally when the page opens.
+
+This ensures that if the customer closes/reopens the page:
+
+the timer remains accurate.
+
+==================================================
+22. CUSTOMER PAGE REFRESH
+==================================================
+
+If customer refreshes:
+
+/order/:orderId
+
+the timer must continue from the correct remaining time.
+
+Example:
+
+Kitchen started:
+
+15 minutes
+
+Customer opens page after 4 minutes.
+
+It should show approximately:
+
+11 minutes remaining
+
+NOT:
+
+15 minutes.
+
+==================================================
+23. CUSTOMER ORDER STATUS TIMELINE
+==================================================
+
+Create a visual timeline:
+
+✓ Order Received
+
+✓ Order Accepted
+
+● Preparing
+
+○ Ready
+
+○ Completed
+
+The current stage should be clearly highlighted.
+
+For cancelled orders:
+
+show:
+
+Order Cancelled
+
+==================================================
+24. CUSTOMER STATUS MESSAGES
+==================================================
+
+PENDING:
+
+"Your order has been received."
+
+CONFIRMED:
+
+"Your order has been accepted by the restaurant."
+
+PREPARING:
+
+"Your food is being prepared."
+
+READY:
+
+"Your order is ready!"
+
+COMPLETED:
+
+"Your order has been completed."
+
+CANCELLED:
+
+"Your order was cancelled by the restaurant."
+
+==================================================
+25. READY STATUS
+==================================================
+
+Kitchen clicks:
+
+Mark Ready
+
+Change:
+
+PREPARING
+→
+READY
+
+Set:
+
+updatedAt
+
+Add status history entry.
+
+Customer immediately sees:
+
+"Your order is ready!"
+
+Stop the countdown.
+
+Do not continue displaying the timer.
+
+==================================================
+26. COMPLETED STATUS
+==================================================
+
+When restaurant finishes serving the order:
+
+click:
+
+Complete
+
+Change:
+
+READY
+→
+COMPLETED
+
+Customer sees:
+
+"Order completed"
+
+==================================================
+27. REJECT ORDER
+==================================================
+
+When rejecting a PENDING order:
+
+show confirmation.
+
+Optional rejection reason:
+
+Out of stock
+Kitchen busy
+Restaurant closing
+Other
+
+Allow optional note.
+
+Store:
+
+cancelReason
+
+and:
+
+cancelledAt
+
+and:
+
+cancelledBy
+
+Do not require a reason if the restaurant chooses not to provide one.
+
+==================================================
+28. CUSTOMER CANCELLATION
+==================================================
+
+Customer may cancel only while:
+
+PENDING
+
+If customer cancellation already exists from earlier functionality:
+
+preserve it.
+
+Once order becomes:
+
+CONFIRMED
+
+customer cannot cancel.
+
+Once:
+
+PREPARING
+
+customer cannot cancel.
+
+==================================================
+29. STATUS HISTORY
+==================================================
+
+Maintain:
+
+statusHistory
+
+Example:
+
+[
+  {
+    status: "PENDING",
+    timestamp: ...
+  },
+  {
+    status: "CONFIRMED",
+    timestamp: ...
+  },
+  {
+    status: "PREPARING",
+    timestamp: ...,
+    preparationTimeMinutes: 15
+  }
+]
+
+Each transition must be recorded.
+
+Do not allow customers to modify status history.
+
+==================================================
+30. ACTOR INFORMATION
+==================================================
+
+For staff-driven status changes, store:
+
+changedBy
+changedByRole
+timestamp
+
+Example:
+
+changedBy: staff UID
+changedByRole: KITCHEN
+
+Do not expose sensitive staff information to customers.
+
+==================================================
+31. KITCHEN DISPLAY DESIGN
+==================================================
+
+Kitchen screen should be simple.
+
+Suggested columns:
+
+NEW
+PREPARING
+READY
+
+PENDING orders appear under:
+
+NEW
+
+CONFIRMED orders can either remain in NEW or move into a separate:
+
+ACCEPTED
+
+state.
+
+Choose the clearest UX while preserving the underlying statuses.
+
+Do not create unnecessary duplicate statuses.
+
+==================================================
+32. KITCHEN ORDER CARD
+==================================================
+
+Large card.
+
+Display:
+
+#1042
+TABLE 7
+
+Customer:
+Rahul
+
+Items:
+
+2 × Paneer Tikka
+1 × Butter Naan
+1 × Coke
+
+Notes:
+
+Less spicy
+
+Status:
+
+PREPARING
+
+Timer:
+
+12:43
+
+Buttons:
+
+MARK READY
+
+==================================================
+33. KITCHEN ITEM VISIBILITY
+==================================================
+
+Kitchen must see:
+
+Item name
+Quantity
+Variant
+Add-ons
+Special instructions
+
+Example:
+
+2 × Paneer Tikka
+Large
+Extra Cheese
+Less spicy
+
+Do not hide customization information.
+
+==================================================
+34. KITCHEN PRIORITY
+==================================================
+
+Allow sorting by:
+
+Oldest first
+Newest first
+
+For PREPARING:
+
+Prioritize orders with the least remaining time or earliest preparation start where appropriate.
+
+Do not randomly reorder orders.
+
+==================================================
+35. FILTERS
+==================================================
+
+Admin Orders page should support:
+
+Status
+Table
+Date
+Search
+
+Search by:
+
+Order number
+Customer name
+Phone
+Table number
+
+==================================================
+36. DATE FILTER
+==================================================
+
+Provide:
+
+Today
+Yesterday
+Custom date
+
+Default:
+
+Today
+
+Do not load unlimited historical orders.
+
+Use efficient Firestore queries.
+
+==================================================
+37. ORDER DETAIL DRAWER
+==================================================
+
+Clicking an order should open a detail drawer/modal.
+
+Display:
+
+Order number
+Table
+Customer
+Phone
+Order time
+Items
+Variants
+Add-ons
+Special instructions
+Subtotal
+Tax
+Service charge
+Total
+Payment status
+Current status
+Status history
+
+==================================================
+38. PRINT ORDER
+==================================================
+
+Allow:
+
+Print Order
+
+Create a simple printer-friendly ticket.
+
+Include:
+
+Restaurant name
+Order number
+Table
+Items
+Variants
+Add-ons
+Notes
+Total
+Order time
+
+Do not include unnecessary admin information.
+
+==================================================
+39. KITCHEN TICKET
+==================================================
+
+Provide:
+
+Print Kitchen Ticket
+
+Kitchen ticket should prioritize:
+
+Order Number
+Table
+Items
+Quantity
+Variants
+Add-ons
+Special instructions
+
+Do not emphasize payment information.
+
+==================================================
+40. REAL-TIME FIRESTORE
+==================================================
+
+Use Firestore real-time listeners.
+
+When:
+
+Customer places order
+
+Admin/Kitchen sees it immediately.
+
+When:
+
+Kitchen accepts
+
+Customer sees updated status immediately.
+
+When:
+
+Kitchen starts preparing
+
+Customer sees timer immediately.
+
+When:
+
+Kitchen marks ready
+
+Customer sees READY immediately.
+
+Do NOT require manual refresh.
+
+==================================================
+41. LISTENER CLEANUP
+==================================================
+
+Every real-time listener must be cleaned up properly.
+
+Prevent:
+
+memory leaks
+duplicate listeners
+duplicate notifications
+multiple timers
+
+==================================================
+42. TIMER PERFORMANCE
+==================================================
+
+Do NOT create a Firestore listener every second.
+
+Firestore should provide:
+
+estimatedReadyAt
+
+The browser should calculate the countdown locally.
+
+Use one lightweight interval per visible preparing order or an optimized shared timer.
+
+Clear timers when:
+
+order leaves PREPARING
+component unmounts
+order is no longer visible
+
+==================================================
+43. SERVER TIME
+==================================================
+
+Use Firestore server timestamps for:
+
+preparationStartedAt
+status history
+updatedAt
+
+When calculating countdown:
+
+use a reasonable synchronization strategy so different devices remain approximately aligned.
+
+Do not permanently store a decrementing counter such as:
+
+remainingSeconds
+
+every second in Firestore.
+
+==================================================
+44. TIMER EXTENSION / ADJUSTMENT
+==================================================
+
+The kitchen must be able to adjust preparation time while an order is PREPARING.
+
+Example:
+
+Original:
+
+15 minutes
+
+After 7 minutes:
+
+Kitchen realizes it needs another 5 minutes.
+
+Allow:
+
+Adjust Preparation Time
+
+Example:
+
++5 min
++10 min
+
+or:
+
+Set New Time
+
+==================================================
+45. IMPORTANT TIMER ADJUSTMENT LOGIC
+==================================================
+
+When adjusting time:
+
+DO NOT restart the timer from zero unless the kitchen explicitly chooses to reset it.
+
+Prefer:
+
+new estimatedReadyAt = current time + additional time
+
+for an extension.
+
+For:
+
+Set New Time
+
+allow kitchen to explicitly set the new remaining preparation duration.
+
+Show confirmation for significant changes.
+
+==================================================
+46. CUSTOMER TIMER UPDATE AFTER ADJUSTMENT
+==================================================
+
+If kitchen extends preparation time:
+
+the customer must immediately see the updated:
+
+estimatedReadyAt
+
+and countdown.
+
+Example:
+
+Customer sees:
+
+04:32
+
+Kitchen adds 5 minutes.
+
+Customer automatically sees approximately:
+
+09:32
+
+Do not require refresh.
+
+==================================================
+47. TIMER AUDIT
+==================================================
+
+When preparation time changes:
+
+store a history entry.
+
+Example:
+
+{
+  action: "PREPARATION_TIME_CHANGED",
+  previousEstimatedReadyAt,
+  newEstimatedReadyAt,
+  previousDurationMinutes,
+  newDurationMinutes,
+  changedBy,
+  timestamp
+}
+
+This helps admin understand preparation delays.
+
+==================================================
+48. ADMIN DAILY SUMMARY
+==================================================
+
+At the top of:
+
+/admin/orders
+
+show:
+
+Today's Orders
+Completed
+Cancelled
+Pending
+Preparing
+Revenue
+
+Use actual Firestore data.
+
+Revenue should be calculated only from completed/valid orders according to the existing business logic.
+
+Do not include cancelled orders as revenue.
+
+==================================================
+49. ACTIVE ORDER COUNT
+==================================================
+
+Show:
+
+Pending: X
+Preparing: X
+Ready: X
+
+Use live values.
+
+==================================================
+50. KITCHEN FULL SCREEN
+==================================================
+
+Add:
+
+Full Screen
+
+mode for:
+
+/admin/kitchen
+
+When enabled:
+
+hide unnecessary admin navigation.
+
+Provide:
+
+Exit Full Screen
+
+button.
+
+Do not rely on browser fullscreen API only; provide a UI-friendly mode that works reliably.
+
+==================================================
+51. KITCHEN SOUND
+==================================================
+
+When new PENDING order arrives:
+
+optionally play sound.
+
+Provide:
+
+Kitchen Settings
+→
+New Order Sound
+ON/OFF
+
+Default:
+
+ON
+
+Do not play sound for every Firestore update.
+
+Only play for genuinely new pending orders.
+
+==================================================
+52. KITCHEN AUTO REFRESH
+==================================================
+
+Do NOT implement page refresh polling.
+
+Use Firestore real-time updates.
+
+==================================================
+53. ROLE ACCESS
+==================================================
+
+Use the role system prepared earlier.
+
+OWNER:
+
+Full access.
+
+ADMIN:
+
+Orders + kitchen + operational settings.
+
+MANAGER:
+
+Orders + kitchen.
+
+KITCHEN:
+
+Kitchen only.
+
+STAFF:
+
+Only allowed operational functionality according to configured permissions.
+
+Do not rely only on frontend route protection.
+
+Firebase Security Rules must also enforce permissions.
+
+==================================================
+54. KITCHEN ROLE RESTRICTIONS
+==================================================
+
+KITCHEN users should NOT automatically gain access to:
+
+Restaurant settings
+Staff management
+Owner controls
+Billing
+Sensitive configuration
+
+They should primarily access:
+
+/admin/kitchen
+
+and order-related actions required for kitchen operations.
+
+==================================================
+55. ADMIN ORDER ACCESS
+==================================================
+
+Ensure:
+
+/admin/orders
+
+is protected.
+
+Only authorized restaurant staff can access it.
+
+==================================================
+56. RESTAURANT ISOLATION
+==================================================
+
+Mandatory.
+
+Restaurant A staff must never:
+
+see Restaurant B orders
+see Restaurant B kitchen board
+modify Restaurant B orders
+see Restaurant B customer details
+
+All listeners and queries must be restaurant-scoped.
+
+==================================================
+57. ORDER SECURITY
+==================================================
+
+Customers must NOT be able to:
+
+accept orders
+reject orders
+change preparation time
+change status
+mark ready
+complete orders
+change totals
+change payment status
+
+These actions require authorized staff.
+
+==================================================
+58. SECURE STATUS UPDATES
+==================================================
+
+Use a secure backend/service boundary for sensitive status transitions where necessary.
+
+At minimum validate:
+
+Authenticated user
+Restaurant membership
+Role
+Allowed status transition
+
+Do not blindly trust client-submitted:
+
+restaurantId
+role
+status
+
+==================================================
+59. INVALID STATUS TRANSITIONS
+==================================================
+
+Prevent:
+
+PENDING → READY
+
+PENDING → COMPLETED
+
+READY → PREPARING
+
+COMPLETED → PREPARING
+
+CANCELLED → PREPARING
+
+etc.
+
+Only valid transitions should succeed.
+
+==================================================
+60. ORDER COMPLETION
+==================================================
+
+Once:
+
+COMPLETED
+
+the order should no longer appear in active kitchen columns.
+
+It should remain available in order history.
+
+==================================================
+61. ORDER HISTORY
+==================================================
+
+Create:
+
+/admin/orders/history
+
+or an integrated history section.
+
+Display:
+
+Order Number
+Date
+Table
+Customer
+Items
+Total
+Status
+
+Support pagination/limited queries.
+
+Do NOT load thousands of orders at once.
+
+==================================================
+62. CUSTOMER LIVE ORDER PAGE
+==================================================
+
+Improve:
+
+/order/:orderId
+
+from Prompt 5.
+
+It must now support:
+
+PENDING
+CONFIRMED
+PREPARING
+READY
+COMPLETED
+CANCELLED
+
+When status changes:
+
+update immediately.
+
+==================================================
+63. CUSTOMER PREPARING EXPERIENCE
+==================================================
+
+When PREPARING:
+
+Display prominently:
+
+🍳 Preparing your order
+
+Estimated ready in:
+
+14:32
+
+Also show:
+
+"Please wait while our kitchen prepares your food."
+
+Use the restaurant theme.
+
+==================================================
+64. CUSTOMER READY EXPERIENCE
+==================================================
+
+When READY:
+
+Display prominently:
+
+✓ Your order is ready!
+
+Stop timer.
+
+Do not display:
+
+00:00
+
+as the primary message.
+
+==================================================
+65. CUSTOMER COMPLETED EXPERIENCE
+==================================================
+
+When COMPLETED:
+
+Display:
+
+✓ Order completed
+
+Keep the order summary accessible.
+
+==================================================
+66. CUSTOMER CANCELLED EXPERIENCE
+==================================================
+
+When CANCELLED:
+
+Display:
+
+Order cancelled
+
+If cancellation reason exists:
+
+show a friendly reason.
+
+Do not expose internal staff notes.
+
+==================================================
+67. PREPARATION TIMER ACCURACY
+==================================================
+
+Do not rely on:
+
+setTimeout(duration)
+
+as the source of truth.
+
+The source of truth must be:
+
+estimatedReadyAt
+
+This is essential because:
+
+- customer may refresh
+- customer may close browser
+- kitchen may adjust time
+- network may temporarily disconnect
+- multiple devices may view the order
+
+==================================================
+68. NETWORK INTERRUPTION
+==================================================
+
+If customer temporarily loses network:
+
+continue showing the last known order status.
+
+When connection returns:
+
+Firestore listener should synchronize automatically.
+
+Do not create duplicate orders or duplicate status changes.
+
+==================================================
+69. OFFLINE KITCHEN SAFETY
+==================================================
+
+If kitchen cannot update an order because of network failure:
+
+show:
+
+"Unable to update order. Check your connection."
+
+Do not falsely show success.
+
+==================================================
+70. CONFIRMATION FEEDBACK
+==================================================
+
+After successful staff action:
+
+show a small confirmation:
+
+Order accepted
+Order started
+Preparation time updated
+Order marked ready
+Order completed
+
+Do not use intrusive alerts.
+
+==================================================
+71. DOUBLE ACTION PROTECTION
+==================================================
+
+When staff clicks:
+
+Accept
+
+disable the button while request is processing.
+
+Same for:
+
+Reject
+Start Preparing
+Adjust Time
+Mark Ready
+Complete
+
+Prevent duplicate status transitions.
+
+==================================================
+72. ORDER DETAIL MOBILE UX
+==================================================
+
+Admin/kitchen must work on:
+
+tablet
+mobile
+desktop
+
+Kitchen cards should have large touch targets.
+
+Do not require precise mouse clicks.
+
+==================================================
+73. RESPONSIVE ADMIN ORDERS
+==================================================
+
+Desktop:
+
+Kanban columns.
+
+Tablet:
+
+2-column or horizontally scrollable board.
+
+Mobile:
+
+Use tabs:
+
+Pending
+Preparing
+Ready
+
+Do not squeeze four columns into a tiny screen.
+
+==================================================
+74. ORDER COLOR/STATUS DESIGN
+==================================================
+
+Use the existing application design system.
+
+Statuses should be visually distinct.
+
+Also include text labels/icons so status is not communicated only by color.
+
+==================================================
+75. CUSTOMER THEME
+==================================================
+
+Customer order tracking must inherit the restaurant's theme from Prompt 3.
+
+Do not create another theme system.
+
+==================================================
+76. DATA MODEL UPDATES
+==================================================
+
+If not already present, ensure order supports:
+
+status
+statusHistory
+preparationTimeMinutes
+preparationStartedAt
+estimatedReadyAt
+cancelReason
+cancelledAt
+cancelledBy
+
+Also support preparation-time adjustment history.
+
+Reuse existing fields where they already exist.
+
+Do not create duplicate fields.
+
+==================================================
+77. FIRESTORE INDEXES
+==================================================
+
+If Firestore requires indexes for:
+
+restaurantId
+status
+createdAt
+
+or other compound queries:
+
+identify the required indexes.
+
+If Google AI Studio can generate the appropriate Firebase index configuration:
+
+add it.
+
+Otherwise clearly report the required indexes at the end.
+
+==================================================
+78. FIRESTORE SECURITY RULES
+==================================================
+
+Update security rules carefully.
+
+Requirements:
+
+Customers:
+- Can only access their authorized order
+- Cannot modify order status
+
+Kitchen:
+- Can read orders for their restaurant
+- Can update allowed operational fields only
+- Cannot modify totals/customer identity arbitrarily
+
+Admin/Manager:
+- Can manage orders for their restaurant
+
+Owner:
+- Full operational access
+
+Never use:
+
+allow read, write: if true;
+
+Do not weaken existing restaurant isolation.
+
+==================================================
+79. SERVER TIMESTAMPS
+==================================================
+
+Use:
+
+serverTimestamp()
+
+for:
+
+status changes
+preparationStartedAt
+estimatedReadyAt
+updatedAt
+status history
+
+Do not trust browser clock for persisted operational timestamps.
+
+==================================================
+80. SERVICE ARCHITECTURE
+==================================================
+
+Create/reuse:
+
+services/orderService.js
+
+Functions should include concepts such as:
+
+getOrders()
+subscribeToOrders()
+getOrder()
+subscribeToOrder()
+acceptOrder()
+rejectOrder()
+startPreparing()
+adjustPreparationTime()
+markReady()
+completeOrder()
+cancelOrder()
+
+Sensitive operations should validate authorization.
+
+==================================================
+81. TIMER SERVICE / UTILITY
+==================================================
+
+Create a reusable timer utility/hook:
+
+usePreparationTimer()
+
+It should accept:
+
+estimatedReadyAt
+
+and return:
+
+remainingSeconds
+formattedTime
+isExpired
+
+Do not couple the timer directly to one specific page.
+
+Use it in:
+
+Kitchen Order Card
+Customer Order Tracking
+
+==================================================
+82. REAL-TIME HOOKS
+==================================================
+
+Create/reuse:
+
+useOrders()
+useOrder()
+useKitchenOrders()
+usePreparationTimer()
+
+Listeners should be restaurant-scoped.
+
+==================================================
+83. COMPONENTS
+==================================================
+
+Create/reuse:
+
+components/admin/OrderBoard
+components/admin/OrderCard
+components/admin/OrderDetails
+components/admin/OrderFilters
+components/admin/OrderStatusBadge
+components/admin/PreparationTimeDialog
+
+Kitchen:
+
+components/kitchen/KitchenBoard
+components/kitchen/KitchenOrderCard
+components/kitchen/KitchenColumn
+components/kitchen/PreparationTimer
+components/kitchen/KitchenSettings
+
+Customer:
+
+components/customer/OrderStatusTimeline
+components/customer/OrderTracking
+components/customer/PreparationCountdown
+
+Do not duplicate components unnecessarily.
+
+==================================================
+84. NO PAYMENT
+==================================================
+
+Do NOT implement:
+
+Razorpay
+Stripe
+UPI
+Card payment
+Online payment
+Subscription billing
+
+Keep:
+
+paymentStatus
+
+but leave it:
+
+UNPAID
+
+==================================================
+85. NO QR CHANGES
+==================================================
+
+Do not rebuild the QR/table system.
+
+Continue using the existing:
+
+restaurantSlug
+tableId
+tableNumber
+qrToken
+
+architecture.
+
+==================================================
+86. NO MENU CHANGES
+==================================================
+
+Do not rebuild:
+
+AI menu scanner
+menu management
+branding
+theme
+categories
+menu items
+variants
+add-ons
+
+Only integrate with orders where necessary.
+
+==================================================
+87. TEST SCENARIO
+==================================================
+
+After implementation, test this exact scenario:
+
+STEP 1
+
+Customer scans:
+
+Table 7 QR
+
+STEP 2
+
+Customer adds:
+
+2 × Paneer Tikka
+1 × Butter Naan
+
+STEP 3
+
+Customer checks out.
+
+STEP 4
+
+Order is created:
+
+#1042
+
+Status:
+
+PENDING
+
+STEP 5
+
+Kitchen immediately sees:
+
+#1042
+
+STEP 6
+
+Kitchen clicks:
+
+ACCEPT
+
+Status:
+
+CONFIRMED
+
+Customer immediately sees:
+
+"Order accepted."
+
+STEP 7
+
+Kitchen clicks:
+
+START PREPARING
+
+Select:
+
+15 minutes
+
+STEP 8
+
+System sets:
+
+status = PREPARING
+
+preparationTimeMinutes = 15
+
+preparationStartedAt = server timestamp
+
+estimatedReadyAt = start + 15 minutes
+
+STEP 9
+
+Kitchen sees:
+
+14:59
+14:58
+14:57...
+
+STEP 10
+
+Customer sees the same estimated countdown.
+
+STEP 11
+
+Customer refreshes browser.
+
+Countdown remains accurate.
+
+STEP 12
+
+Kitchen adds:
+
++5 minutes
+
+Customer automatically receives the updated estimated time.
+
+STEP 13
+
+Timer reaches:
+
+00:00
+
+Kitchen sees:
+
+Preparation time reached
+
+STEP 14
+
+Kitchen clicks:
+
+MARK READY
+
+Customer immediately sees:
+
+"Your order is ready!"
+
+Timer disappears.
+
+STEP 15
+
+Kitchen clicks:
+
+COMPLETE
+
+Customer sees:
+
+"Order completed."
+
+STEP 16
+
+Order moves to:
+
+Order History
+
+==================================================
+88. FINAL TESTING
+==================================================
+
+Test all of the following:
+
+1. New order appears in admin immediately.
+2. New order appears in kitchen immediately.
+3. Pending badge updates.
+4. Accept works.
+5. Reject works.
+6. Confirmed status works.
+7. Preparation time selector works.
+8. Preset times work.
+9. Custom time works.
+10. Invalid preparation time is rejected.
+11. Start Preparing works.
+12. preparationStartedAt is stored.
+13. estimatedReadyAt is stored.
+14. Countdown works.
+15. Countdown survives refresh.
+16. Countdown works on customer device.
+17. Countdown works on kitchen device.
+18. Customer receives live status updates.
+19. Kitchen receives live order updates.
+20. Timer does not write to Firestore every second.
+21. Timer reaches zero correctly.
+22. Kitchen can manually mark ready.
+23. Customer sees READY immediately.
+24. Customer timer stops at READY.
+25. Complete works.
+26. Cancel works.
+27. Rejection reason works.
+28. Preparation time can be adjusted.
+29. Customer sees adjusted time.
+30. Status history is recorded.
+31. Actor information is recorded.
+32. Invalid status transitions are blocked.
+33. Duplicate clicks do not create duplicate transitions.
+34. Restaurant isolation works.
+35. Role permissions work.
+36. Kitchen cannot access owner settings.
+37. Customer cannot modify orders.
+38. Admin order filters work.
+39. Order history works.
+40. Print order works.
+41. Kitchen ticket works.
+42. Kitchen full-screen mode works.
+43. Sound notification works.
+44. Sound can be disabled.
+45. Mobile kitchen works.
+46. Tablet kitchen works.
+47. Desktop kitchen works.
+48. Customer order tracking works.
+49. Network interruption is handled gracefully.
+50. No console errors.
+51. No insecure Firestore rules are introduced.
+52. Existing Prompts 1–5 functionality remains intact.
+
+==================================================
+FINAL IMPLEMENTATION REQUIREMENT
+==================================================
+
+Actually implement this functionality in the existing project.
+
+Do NOT only explain the architecture.
+
+Do NOT rebuild the application.
+
+Preserve everything from Prompts 1–5.
+
+At the end provide a concise summary of:
+
+- Files created/modified
+- Order board implementation
+- Kitchen display implementation
+- Status workflow
+- Preparation timer implementation
+- Customer live tracking
+- Timer adjustment implementation
+- Firestore fields added
+- Security rule changes
+- Required Firestore indexes
+- Any Firebase configuration required
+- Any errors that still need manual configuration
+
+The next prompt will focus on:
+
+RESTAURANT SETTINGS + STAFF MANAGEMENT + ROLE-BASED ACCESS CONTROL + BUSINESS HOURS + OPEN/CLOSED ORDERING CONTROL.
+
+Do not implement that module yet.

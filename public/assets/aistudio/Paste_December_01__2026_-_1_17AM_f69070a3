@@ -1,0 +1,1683 @@
+Continue working on the existing digital restaurant menu SaaS application created in Prompts 1, 2, 3, and 4.
+
+IMPORTANT:
+
+Do NOT rebuild the application.
+
+Do NOT remove or break any existing functionality.
+
+Preserve everything already implemented:
+
+- React + Vite
+- Firebase Authentication
+- Firebase Firestore
+- Firebase Storage
+- Restaurant multi-tenant architecture
+- restaurantId isolation
+- Admin Portal
+- Customer Portal
+- Kitchen Portal foundation
+- Restaurant management
+- Menu management
+- AI Menu Scanner
+- Branding
+- Theme Builder
+- Customer Digital Menu
+- Table Management
+- Unique QR Codes
+- Table Context
+- Search
+- Categories
+- Menu Items
+- Variants
+- Add-ons
+- Availability
+- Publishing
+
+Now implement:
+
+CUSTOMER CART + CHECKOUT + ORDER CREATION
+
+==================================================
+1. OBJECTIVE
+==================================================
+
+Build the complete customer ordering flow:
+
+QR Code
+↓
+Restaurant Menu
+↓
+Select Item
+↓
+Select Variant
+↓
+Select Add-ons
+↓
+Quantity
+↓
+Add to Cart
+↓
+View Cart
+↓
+Checkout
+↓
+Customer Details
+↓
+Order Review
+↓
+Place Order
+↓
+Order Confirmation
+
+The architecture must also prepare for:
+
+Customer
+↓
+Order Pending
+↓
+Kitchen Accepts
+↓
+Preparing
+↓
+Preparation Timer
+↓
+Ready
+↓
+Completed
+
+The Kitchen workflow will be implemented in Prompt 6.
+
+==================================================
+2. IMPORTANT PAYMENT RULE
+==================================================
+
+DO NOT implement payments.
+
+Do NOT implement:
+
+- Razorpay
+- Stripe
+- UPI
+- Card payment
+- Online payment
+- Payment gateway
+
+For now every order should use:
+
+paymentStatus: "UNPAID"
+
+Prepare the architecture so online payment can be added later without rebuilding the order system.
+
+==================================================
+3. CART ROUTE
+==================================================
+
+Create:
+
+/cart
+
+The customer should be able to open the cart from the menu.
+
+The cart must be restaurant-specific.
+
+A cart from Restaurant A must never mix with Restaurant B.
+
+==================================================
+4. CART DATA
+==================================================
+
+Create a clean cart structure.
+
+Example:
+
+{
+  restaurantId,
+  restaurantSlug,
+  tableId,
+  tableNumber,
+  items: [
+    {
+      menuItemId,
+      name,
+      imageUrl,
+      categoryId,
+      quantity,
+      basePrice,
+      selectedVariant,
+      selectedAddOns,
+      unitPrice,
+      itemTotal,
+      specialInstructions
+    }
+  ],
+  subtotal,
+  itemCount,
+  updatedAt
+}
+
+Do NOT treat browser cart totals as trusted order totals.
+
+==================================================
+5. CART STORAGE
+==================================================
+
+Persist the cart in browser storage.
+
+Use localStorage or an equivalent safe browser mechanism.
+
+The cart key must be scoped by:
+
+restaurantId
+
+and preferably:
+
+table context
+
+Example concept:
+
+cart_{restaurantId}_{tableId}
+
+Do NOT use one global cart for all restaurants.
+
+==================================================
+6. TABLE CONTEXT
+==================================================
+
+Use the table context created in Prompt 4.
+
+When customer came from:
+
+/menu/restaurant-slug?table=QR_TOKEN
+
+the cart should retain:
+
+restaurantId
+tableId
+tableNumber
+
+Example:
+
+Table 7
+
+If no table context exists:
+
+tableId = null
+tableNumber = null
+
+Do not invent a table number.
+
+==================================================
+7. ADD TO CART
+==================================================
+
+Connect the existing customer menu item details from Prompt 3 to the cart.
+
+When customer selects:
+
+Variant
+Add-ons
+Quantity
+Special instructions
+
+and clicks:
+
+Add to Cart
+
+add the configured item to the cart.
+
+==================================================
+8. SAME ITEM MERGING
+==================================================
+
+If the customer adds the exact same configuration again:
+
+increase quantity.
+
+Example:
+
+Paneer Tikka
+Regular
+No add-ons
+
++ Add
+
+then again:
+
+Paneer Tikka
+Regular
+No add-ons
+
+should become:
+
+Quantity: 2
+
+However:
+
+Paneer Tikka
+Regular
+
+and:
+
+Paneer Tikka
+Large
+
+must remain separate cart lines.
+
+Likewise different add-on combinations must remain separate.
+
+==================================================
+9. CART LINE ID
+==================================================
+
+Create a deterministic cart-line identity based on:
+
+menuItemId
+variant selection
+add-on selection
+relevant configuration
+
+Do not use array index as the cart item identity.
+
+==================================================
+10. CART BAR
+==================================================
+
+On the customer menu, when cart has items:
+
+show a sticky bottom cart bar.
+
+Example:
+
+2 Items
+₹560
+
+[View Cart]
+
+Use the restaurant theme.
+
+Do not cover important menu content.
+
+==================================================
+11. CART PAGE
+==================================================
+
+Create a premium mobile-first cart page.
+
+Display:
+
+Restaurant name
+Table information if available
+Cart items
+Quantity controls
+Item customization summary
+Special instructions
+Subtotal
+Order button
+
+==================================================
+12. CART ITEM
+==================================================
+
+Each cart item should show:
+
+Image
+Item name
+Variant
+Add-ons
+Quantity
+Unit price
+Total price
+
+Actions:
+
++
+-
+Remove
+Edit
+
+==================================================
+13. EDIT CART ITEM
+==================================================
+
+Allow customer to edit an existing cart line.
+
+Example:
+
+Change:
+
+Large → Medium
+
+or:
+
+Remove Extra Cheese
+
+or:
+
+Quantity 2 → 3
+
+Use the existing item detail/customization UI where possible.
+
+Do not create a separate duplicate customization system.
+
+==================================================
+14. REMOVE ITEM
+==================================================
+
+Allow:
+
+Remove
+
+with immediate cart update.
+
+If cart becomes empty:
+
+show:
+
+"Your cart is empty."
+
+Button:
+
+Browse Menu
+
+==================================================
+15. CLEAR CART
+==================================================
+
+Provide:
+
+Clear Cart
+
+Ask for confirmation:
+
+"Remove all items from your cart?"
+
+Do not clear accidentally.
+
+==================================================
+16. CART RESTAURANT PROTECTION
+==================================================
+
+If customer somehow attempts to add an item from another restaurant:
+
+DO NOT merge it.
+
+Show:
+
+"You can only order from one restaurant at a time."
+
+Offer:
+
+Clear current cart
+Continue with current restaurant
+
+==================================================
+17. MENU DATA VALIDATION
+==================================================
+
+Before adding to cart:
+
+verify that the menu item still exists.
+
+Verify:
+
+restaurantId
+isPublished
+isAvailable
+
+If item is no longer available:
+
+do not add it.
+
+Show:
+
+"This item is currently unavailable."
+
+==================================================
+18. PRICE SNAPSHOT
+==================================================
+
+When adding to cart:
+
+capture the current displayed configuration.
+
+However:
+
+cart prices are NOT trusted.
+
+At final order creation, the system must re-read the current menu data and revalidate:
+
+Base price
+Variant price
+Add-on price
+Availability
+Published status
+
+==================================================
+19. CHECKOUT ROUTE
+==================================================
+
+Create:
+
+/checkout
+
+Checkout should contain:
+
+Customer Information
+Order Summary
+Table Information
+Special Instructions
+Price Summary
+Place Order
+
+==================================================
+20. CUSTOMER INFORMATION
+==================================================
+
+For now collect:
+
+Customer Name
+Mobile Number
+
+Name:
+
+Required
+
+Phone:
+
+Required
+
+Validate phone number for reasonable Indian mobile format.
+
+Do not make unnecessary personal fields mandatory.
+
+==================================================
+21. CUSTOMER LOGIN
+==================================================
+
+Customer should NOT be required to create an account.
+
+The QR ordering experience should work as:
+
+Scan QR
+↓
+Browse
+↓
+Cart
+↓
+Checkout
+↓
+Order
+
+without customer authentication.
+
+Do not force Firebase Authentication on customers.
+
+==================================================
+22. CUSTOMER DETAILS STORAGE
+==================================================
+
+Customer information should be stored only with the order.
+
+Do not create a global customer profile system yet.
+
+Do not unnecessarily store customer phone numbers in a public collection.
+
+==================================================
+23. ORDER NOTES
+==================================================
+
+Allow optional:
+
+Special instructions
+
+Example:
+
+"Less spicy"
+
+"Please serve separately"
+
+Keep it optional.
+
+Do not allow arbitrary HTML or unsafe content.
+
+==================================================
+24. ORDER SUMMARY
+==================================================
+
+Show:
+
+Items
+Subtotal
+Tax
+Service Charge
+Total
+
+For now:
+
+tax = 0
+
+serviceCharge = 0
+
+unless the restaurant already has configured values.
+
+Do not invent tax rates.
+
+Prepare the data model for future tax configuration.
+
+==================================================
+25. CURRENCY
+==================================================
+
+Use:
+
+INR
+
+Display:
+
+₹
+
+Store numeric values.
+
+Example:
+
+price: 250
+
+NOT:
+
+price: "₹250"
+
+==================================================
+26. ORDER DATA MODEL
+==================================================
+
+Create orders under:
+
+restaurants/{restaurantId}/orders/{orderId}
+
+Use this structure:
+
+{
+  id,
+  restaurantId,
+  tableId,
+  tableNumber,
+
+  orderNumber,
+
+  customer: {
+    name,
+    phone
+  },
+
+  items: [
+    {
+      menuItemId,
+      name,
+      quantity,
+
+      basePrice,
+
+      variant: {
+        id,
+        name,
+        price
+      },
+
+      addOns: [
+        {
+          id,
+          name,
+          price
+        }
+      ],
+
+      unitPrice,
+      itemTotal,
+
+      specialInstructions
+    }
+  ],
+
+  subtotal,
+  tax,
+  serviceCharge,
+  total,
+
+  orderType: "DINE_IN",
+
+  status: "PENDING",
+
+  paymentStatus: "UNPAID",
+
+  preparationTimeMinutes: null,
+
+  preparationStartedAt: null,
+
+  estimatedReadyAt: null,
+
+  createdAt,
+  updatedAt
+}
+
+IMPORTANT:
+
+Keep:
+
+preparationTimeMinutes
+preparationStartedAt
+estimatedReadyAt
+
+in the order model.
+
+These fields are required for the kitchen preparation timer that will be implemented later.
+
+==================================================
+27. ORDER NUMBER
+==================================================
+
+Do NOT show the Firestore document ID to the customer.
+
+Generate a human-friendly order number.
+
+Example:
+
+#1042
+
+or:
+
+ORD-1042
+
+The order number should be easy for:
+
+Customer
+Kitchen
+Admin
+
+to identify.
+
+Do not rely only on random IDs.
+
+==================================================
+28. ORDER NUMBER SAFETY
+==================================================
+
+Order numbers must not collide within the restaurant.
+
+If a simple sequential mechanism is used:
+
+make it restaurant-scoped.
+
+Do not assume document IDs are sequential.
+
+If a robust counter cannot be implemented safely yet:
+
+use a sufficiently unique human-readable format.
+
+==================================================
+29. ORDER STATUS
+==================================================
+
+Initial status:
+
+PENDING
+
+Prepare the following states:
+
+PENDING
+CONFIRMED
+PREPARING
+READY
+COMPLETED
+CANCELLED
+
+Do not skip directly to:
+
+PREPARING
+
+The kitchen will move:
+
+PENDING
+→ CONFIRMED
+→ PREPARING
+
+in Prompt 6.
+
+==================================================
+30. PAYMENT STATUS
+==================================================
+
+Initial:
+
+UNPAID
+
+Future-ready values:
+
+UNPAID
+PAID
+FAILED
+REFUNDED
+
+Do not implement payment processing yet.
+
+==================================================
+31. PREPARATION TIMER FIELDS
+==================================================
+
+This is important for the future kitchen workflow.
+
+The order must support:
+
+preparationTimeMinutes
+
+Example:
+
+15
+
+preparationStartedAt
+
+Example:
+
+Firestore Timestamp
+
+estimatedReadyAt
+
+Example:
+
+Firestore Timestamp
+
+When the kitchen accepts an order in Prompt 6:
+
+it will set:
+
+status = "PREPARING"
+
+and:
+
+preparationTimeMinutes = selected kitchen time
+
+preparationStartedAt = server timestamp
+
+estimatedReadyAt = preparationStartedAt + preparationTimeMinutes
+
+The customer will later see a countdown based on these values.
+
+Do NOT implement the countdown yet.
+
+Only create the data structure now.
+
+==================================================
+32. ORDER CREATION SECURITY
+==================================================
+
+VERY IMPORTANT:
+
+Never trust customer-submitted:
+
+price
+subtotal
+tax
+serviceCharge
+total
+
+The browser can send the selected items/configuration, but the trusted order creation logic must revalidate the menu data.
+
+The final order total must be calculated from trusted current menu data.
+
+==================================================
+33. SECURE ORDER CREATION
+==================================================
+
+Create a secure service boundary for order creation.
+
+Prefer:
+
+Firebase Cloud Function / secure backend
+
+for final order validation and creation.
+
+The client should submit:
+
+restaurantId
+tableId
+items
+customer information
+notes
+
+The trusted backend should:
+
+1. Verify restaurant exists.
+2. Verify restaurant is published.
+3. Verify table if tableId exists.
+4. Verify table belongs to restaurant.
+5. Verify table is active if required.
+6. Verify menu items belong to restaurant.
+7. Verify items are published.
+8. Verify items are available.
+9. Recalculate prices.
+10. Validate variants.
+11. Validate add-ons.
+12. Calculate subtotal.
+13. Calculate tax/service charge from trusted restaurant configuration.
+14. Calculate final total.
+15. Generate order number.
+16. Create order.
+17. Return safe order information.
+
+Do NOT allow the browser to directly write arbitrary totals into orders.
+
+==================================================
+34. ORDER ITEM SNAPSHOT
+==================================================
+
+Store item name and prices inside the order.
+
+Example:
+
+{
+  menuItemId: "...",
+  name: "Paneer Tikka",
+  quantity: 2,
+  basePrice: 280
+}
+
+This is important because menu prices may change later.
+
+Historical orders must not change when the menu changes.
+
+==================================================
+35. VARIANT SNAPSHOT
+==================================================
+
+Store:
+
+variant.id
+variant.name
+variant.price
+
+inside the order.
+
+Do not only store a variant ID.
+
+Historical orders must remain understandable even if the menu changes later.
+
+==================================================
+36. ADD-ON SNAPSHOT
+==================================================
+
+Store:
+
+addOn.id
+addOn.name
+addOn.price
+
+inside the order.
+
+Again:
+
+historical order data must be self-contained.
+
+==================================================
+37. ORDER VALIDATION
+==================================================
+
+Before creating an order:
+
+Check:
+
+Cart not empty
+Customer name valid
+Phone valid
+Restaurant valid
+Table valid if provided
+Menu items valid
+Variants valid
+Add-ons valid
+Prices current
+Items available
+
+If validation fails:
+
+DO NOT create a partial order.
+
+Show a friendly message.
+
+==================================================
+38. DOUBLE SUBMISSION PROTECTION
+==================================================
+
+Prevent customer from accidentally creating two identical orders by double-clicking:
+
+Place Order
+
+button.
+
+During submission:
+
+show:
+
+Placing Order...
+
+Disable the button.
+
+Also use an idempotency/request ID or equivalent mechanism where practical.
+
+==================================================
+39. ORDER CREATION FAILURE
+==================================================
+
+If order creation fails:
+
+do NOT clear the cart.
+
+Show:
+
+"Unable to place your order. Please try again."
+
+The customer should be able to retry.
+
+==================================================
+40. SUCCESS FLOW
+==================================================
+
+After successful order creation:
+
+clear the cart.
+
+Navigate to:
+
+/order/:orderId
+
+or:
+
+/order/:orderNumber
+
+Prefer using a safe identifier.
+
+Show:
+
+Order Confirmed
+
+Order Number:
+
+#1042
+
+Table:
+
+Table 7
+
+Items:
+
+2 items
+
+Total:
+
+₹560
+
+Status:
+
+Order received
+
+==================================================
+41. ORDER CONFIRMATION PAGE
+==================================================
+
+Create:
+
+/order/:orderId
+
+Display:
+
+Success icon
+
+"Your order has been received."
+
+Order number
+
+Table number if applicable
+
+Customer name
+
+Order items
+
+Total
+
+Current status:
+
+PENDING
+
+Message:
+
+"The kitchen will review your order shortly."
+
+Do NOT show fake preparation time.
+
+At this stage:
+
+Preparation time:
+"Waiting for kitchen confirmation"
+
+==================================================
+42. LIVE ORDER STATUS PREPARATION
+==================================================
+
+Prepare the confirmation page to listen to the order document in real time.
+
+When status changes later:
+
+PENDING
+→ CONFIRMED
+→ PREPARING
+→ READY
+→ COMPLETED
+
+the customer page should be architected to update automatically.
+
+Do NOT implement the detailed status timeline yet if it belongs to Prompt 6.
+
+==================================================
+43. PREPARATION TIMER FUTURE SUPPORT
+==================================================
+
+The order confirmation page must be able to consume:
+
+preparationTimeMinutes
+preparationStartedAt
+estimatedReadyAt
+
+when those fields become available.
+
+Future behavior:
+
+When:
+
+status = PREPARING
+
+show:
+
+"Preparing your order"
+
+"Estimated ready in 14 min"
+
+Then:
+
+13 min
+12 min
+11 min
+...
+
+The countdown will be implemented in Prompt 6.
+
+Do NOT hard-code the timer.
+
+==================================================
+44. ORDER HISTORY PREPARATION
+==================================================
+
+For the current browser session, allow the customer to reopen their recent order if practical.
+
+Do not create a public global order history.
+
+Do not expose another customer's orders.
+
+Use a secure order access mechanism.
+
+==================================================
+45. ORDER ACCESS SECURITY
+==================================================
+
+A customer should not be able to change:
+
+status
+total
+paymentStatus
+preparationTimeMinutes
+estimatedReadyAt
+restaurantId
+tableId
+
+Customers are read-only consumers of their own order state.
+
+==================================================
+46. CUSTOMER ORDER ACCESS
+==================================================
+
+Do not make orders publicly readable by arbitrary document ID.
+
+Design a secure access mechanism.
+
+Possible approaches:
+
+secure order token
+temporary browser session token
+authenticated customer session
+backend-mediated order lookup
+
+Choose a secure approach compatible with the existing application.
+
+Do NOT use:
+
+allow read: if true;
+
+for orders.
+
+==================================================
+47. CART SERVICE
+==================================================
+
+Create/reuse:
+
+services/cartService.js
+
+Functions should include concepts such as:
+
+getCart()
+addToCart()
+updateCartItem()
+removeFromCart()
+clearCart()
+getCartItemCount()
+getCartTotal()
+validateCart()
+
+Keep cart logic out of page components.
+
+==================================================
+48. ORDER SERVICE
+==================================================
+
+Create:
+
+services/orderService.js
+
+Handle:
+
+createOrder()
+getOrder()
+subscribeToOrder()
+validateOrder()
+
+The final trusted calculation should remain server-side.
+
+==================================================
+49. CHECKOUT HOOK
+==================================================
+
+Create/reuse:
+
+useCart()
+useCheckout()
+useOrder()
+
+Keep UI and business logic separated.
+
+==================================================
+50. CUSTOMER ORDER FLOW
+==================================================
+
+The final customer workflow should be:
+
+QR Scan
+↓
+Restaurant Menu
+↓
+Select Item
+↓
+Customize Item
+↓
+Add to Cart
+↓
+Cart
+↓
+Checkout
+↓
+Enter Name + Phone
+↓
+Review Order
+↓
+Place Order
+↓
+Order Created
+↓
+Order Confirmation
+↓
+Waiting for Kitchen
+
+==================================================
+51. TABLE ORDERING
+==================================================
+
+If table context exists:
+
+orderType:
+
+"DINE_IN"
+
+and save:
+
+tableId
+tableNumber
+
+If no table context exists:
+
+do not invent a table.
+
+Prepare the architecture for future:
+
+COUNTER
+
+or:
+
+TAKEAWAY
+
+order types, but do not implement them unless already supported.
+
+==================================================
+52. EMPTY CART
+==================================================
+
+If customer opens:
+
+/cart
+
+with no items:
+
+show:
+
+"Your cart is empty."
+
+Button:
+
+Browse Menu
+
+==================================================
+53. CART RESTAURANT NAME
+==================================================
+
+Display the restaurant name in cart and checkout.
+
+Do not fetch an unrelated restaurant.
+
+Use the existing restaurant context.
+
+==================================================
+54. CHECKOUT VALIDATION UI
+==================================================
+
+Name:
+
+Required.
+
+Phone:
+
+Required.
+
+Show inline validation.
+
+Examples:
+
+"Please enter your name."
+
+"Please enter a valid mobile number."
+
+Do not submit invalid data.
+
+==================================================
+55. MOBILE UX
+==================================================
+
+Prioritize mobile.
+
+Checkout should be easy to use on:
+
+320px
+375px
+390px
+414px
+
+Use:
+
+large inputs
+large buttons
+clear price breakdown
+sticky Place Order button where appropriate
+
+==================================================
+56. DESKTOP UX
+==================================================
+
+On desktop:
+
+Use a centered checkout layout.
+
+Possible structure:
+
+Left:
+Customer information
+
+Right:
+Order summary
+
+Do not make it unnecessarily wide.
+
+==================================================
+57. CUSTOMER THEME
+==================================================
+
+Cart and checkout must use the restaurant theme created in Prompt 3.
+
+Use:
+
+Primary color
+Accent color
+Typography
+Button style
+
+Do not create a separate theme.
+
+==================================================
+58. LOADING STATES
+==================================================
+
+Use loading states for:
+
+Cart loading
+Checkout loading
+Order validation
+Order creation
+Order confirmation
+
+Example:
+
+Placing your order...
+
+Do not leave the customer staring at an unresponsive button.
+
+==================================================
+59. ERROR HANDLING
+==================================================
+
+Handle:
+
+Menu item unavailable
+Price changed
+Restaurant unavailable
+Table unavailable
+Invalid cart
+Network error
+Permission error
+Order creation failure
+
+Show friendly messages.
+
+Example:
+
+"One or more items in your cart are no longer available. Please review your cart."
+
+==================================================
+60. PRICE CHANGE HANDLING
+==================================================
+
+If the menu price changed after the customer added the item:
+
+do NOT silently charge the old price.
+
+At checkout/order validation:
+
+show:
+
+"Some item prices have changed."
+
+Show the updated cart.
+
+Require customer to review the new total before placing the order.
+
+==================================================
+61. AVAILABILITY CHANGE
+==================================================
+
+If an item became unavailable:
+
+show:
+
+"Paneer Tikka is currently unavailable."
+
+Remove it from the orderable selection or require customer confirmation to remove it.
+
+Do not create an order containing unavailable items.
+
+==================================================
+62. RESTAURANT CLOSED PREPARATION
+==================================================
+
+If restaurant operating status becomes available later:
+
+prepare checkout so order creation can reject orders when the restaurant is closed.
+
+Do not invent opening-hour logic in this prompt if it has not yet been implemented.
+
+Use a clean service-level validation point.
+
+==================================================
+63. ORDER TIMESTAMPS
+==================================================
+
+Use Firebase server timestamps for:
+
+createdAt
+updatedAt
+
+Do not rely solely on client time.
+
+==================================================
+64. AUDIT-FRIENDLY STATUS
+==================================================
+
+Prepare:
+
+statusHistory
+
+Example:
+
+statusHistory: [
+  {
+    status: "PENDING",
+    timestamp: ...
+  }
+]
+
+This will later be extended by the kitchen/admin system.
+
+Do not allow the customer to modify status history.
+
+==================================================
+65. PREPARATION TIMER ARCHITECTURE
+==================================================
+
+IMPORTANT FUTURE REQUIREMENT:
+
+The customer must eventually see:
+
+Order Accepted
+↓
+Preparing
+↓
+Estimated Preparation Time
+↓
+Live Countdown
+
+The kitchen will later be able to select a preparation time such as:
+
+5 minutes
+10 minutes
+15 minutes
+20 minutes
+30 minutes
+
+or enter a custom value.
+
+The order model must already support:
+
+preparationTimeMinutes
+preparationStartedAt
+estimatedReadyAt
+
+Do not implement the kitchen controls yet.
+
+==================================================
+66. FIRESTORE SECURITY
+==================================================
+
+Review and strengthen Firestore Security Rules.
+
+Customers must NOT be allowed to arbitrarily:
+
+create orders with fake totals
+update orders
+change status
+change restaurantId
+change tableId
+change payment status
+
+Use secure backend logic for trusted order creation.
+
+Never use:
+
+allow read, write: if true;
+
+==================================================
+67. RESTAURANT ISOLATION
+==================================================
+
+Every order belongs to exactly one:
+
+restaurantId
+
+A customer from Restaurant A must never:
+
+read Restaurant B orders
+create Restaurant B orders
+modify Restaurant B carts
+access Restaurant B private data
+
+==================================================
+68. NO ADMIN ORDER BOARD YET
+==================================================
+
+Do NOT build:
+
+/admin/orders
+
+Do NOT build:
+
+Kitchen Display System
+
+Do NOT build:
+
+Accept Order
+
+Do NOT build:
+
+Reject Order
+
+Do NOT build:
+
+Preparing button
+
+Do NOT build:
+
+Preparation time selector
+
+Do NOT build:
+
+Ready button
+
+Those will be implemented in Prompt 6.
+
+==================================================
+69. FINAL TESTING
+==================================================
+
+Before finishing, test:
+
+1. Customer can add item to cart.
+2. Variant selection works.
+3. Add-on selection works.
+4. Quantity works.
+5. Same configuration merges correctly.
+6. Different configurations remain separate.
+7. Cart persists after page refresh.
+8. Cart is restaurant-scoped.
+9. Table context is preserved.
+10. Cart displays correct item information.
+11. Cart editing works.
+12. Item removal works.
+13. Clear cart works.
+14. Empty cart works.
+15. Checkout works.
+16. Customer name validation works.
+17. Phone validation works.
+18. Order summary works.
+19. Price is revalidated.
+20. Availability is revalidated.
+21. Variant price is revalidated.
+22. Add-on price is revalidated.
+23. Fake totals cannot be trusted.
+24. Order creation is secure.
+25. Duplicate submission is prevented.
+26. Order number is generated.
+27. Order starts as PENDING.
+28. Payment status starts as UNPAID.
+29. Table ID is stored correctly.
+30. Table number snapshot is stored correctly.
+31. Item price snapshots are stored.
+32. Variant snapshots are stored.
+33. Add-on snapshots are stored.
+34. preparationTimeMinutes field exists.
+35. preparationStartedAt field exists.
+36. estimatedReadyAt field exists.
+37. Order confirmation works.
+38. Cart clears only after successful order creation.
+39. Failed order does not incorrectly clear the cart.
+40. Restaurant isolation works.
+41. Customer cannot modify order data.
+42. Mobile checkout works.
+43. Desktop checkout works.
+44. Existing menu still works.
+45. Existing QR/table context still works.
+46. Existing AI scanner still works.
+47. Existing branding/theme still works.
+48. No console errors.
+49. No insecure Firestore rules are introduced.
+50. No payment functionality is added.
+
+==================================================
+FINAL IMPLEMENTATION REQUIREMENT
+==================================================
+
+Actually implement this functionality in the existing project.
+
+Do not only explain the architecture.
+
+Do not rebuild the application.
+
+Preserve everything from Prompts 1–4.
+
+At the end provide a concise summary of:
+
+- Files created/modified
+- Cart architecture
+- Checkout architecture
+- Order Firestore structure
+- Secure order creation approach
+- Table context integration
+- Preparation timer fields added
+- Firebase rules/functions required
+- Any manual Firebase setup required
+- What is intentionally reserved for Prompt 6
+
+The next prompt will implement:
+
+ADMIN ORDER BOARD + KITCHEN DISPLAY SYSTEM + ACCEPT/REJECT + PREPARATION TIMER + LIVE CUSTOMER ORDER STATUS.
+
+Do not implement that module yet.

@@ -1,0 +1,1477 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile stored per authenticated UID. Never holds authorization roles.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "createdAt", "updatedAt"]
+    },
+    "UserMembership": {
+      "title": "UserMembership",
+      "description": "Per-user index of restaurants the user belongs to, enabling multi-restaurant tenancy and fast role/status lookups.",
+      "type": "object",
+      "properties": {
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "restaurantSlug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["OWNER", "ADMIN", "MANAGER", "KITCHEN", "STAFF"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "INACTIVE", "PENDING", "INVITED", "SUSPENDED"]
+        },
+        "customPermissions": {
+          "type": "array",
+          "description": "Optional assignable permissions when role is STAFF."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "restaurantId",
+        "restaurantName",
+        "restaurantSlug",
+        "role",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Restaurant": {
+      "title": "Restaurant",
+      "description": "Private operational restaurant tenant document scoped by restaurantId including settings, business hours, ordering controls, and notifications.",
+      "type": "object",
+      "properties": {
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "logoUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "coverImageUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "website": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "addressLine2": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "pincode": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 10
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "isOpen": {
+          "type": "boolean"
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "socialLinks": {
+          "type": "object",
+          "description": "Public restaurant social and website links."
+        },
+        "theme": {
+          "type": "object",
+          "description": "Customer digital menu visual theme configuration."
+        },
+        "businessHours": {
+          "type": "object",
+          "description": "Weekly business hours schedule in 24-hour HH:mm windows supporting multiple shifts and overnight hours."
+        },
+        "manualStatusOverride": {
+          "type": "string",
+          "enum": ["AUTOMATIC", "FORCE_OPEN", "FORCE_CLOSED"]
+        },
+        "manualOverrideReason": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "orderingSettings": {
+          "type": "object",
+          "description": "Dine-in ordering controls, checkout requirements, and pause ordering state."
+        },
+        "notificationSettings": {
+          "type": "object",
+          "description": "Admin/Kitchen sound and browser notification preferences."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "restaurantId",
+        "ownerId",
+        "name",
+        "slug",
+        "description",
+        "logoUrl",
+        "coverImageUrl",
+        "phone",
+        "email",
+        "address",
+        "city",
+        "state",
+        "country",
+        "currency",
+        "timezone",
+        "isPublished",
+        "isOpen",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicRestaurant": {
+      "title": "PublicRestaurant",
+      "description": "Public customer-facing storefront projection keyed by unique slug. Contains zero private staff PII or internal admin secrets.",
+      "type": "object",
+      "properties": {
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "logoUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "coverImageUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "pincode": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 10
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "isOpen": {
+          "type": "boolean"
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "socialLinks": {
+          "type": "object",
+          "description": "Public restaurant social and website links."
+        },
+        "theme": {
+          "type": "object",
+          "description": "Customer digital menu visual theme configuration."
+        },
+        "businessHours": {
+          "type": "object",
+          "description": "Public weekly operating hours schedule."
+        },
+        "manualStatusOverride": {
+          "type": "string",
+          "enum": ["AUTOMATIC", "FORCE_OPEN", "FORCE_CLOSED"]
+        },
+        "manualOverrideReason": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "orderingSettings": {
+          "type": "object",
+          "description": "Public ordering configuration evaluated by customer menu and trusted order API."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "restaurantId",
+        "ownerId",
+        "name",
+        "slug",
+        "description",
+        "logoUrl",
+        "coverImageUrl",
+        "city",
+        "state",
+        "country",
+        "currency",
+        "timezone",
+        "isPublished",
+        "isOpen",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Authoritative restaurant staff membership and RBAC role assignment scoped to a restaurantId.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "role": {
+          "type": "string",
+          "enum": ["OWNER", "ADMIN", "MANAGER", "KITCHEN", "STAFF"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "INACTIVE", "PENDING", "INVITED", "SUSPENDED"]
+        },
+        "customPermissions": {
+          "type": "array",
+          "description": "Optional assignable permissions when role is STAFF."
+        },
+        "invitedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "inviteId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "restaurantId",
+        "name",
+        "email",
+        "role",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StaffInvite": {
+      "title": "StaffInvite",
+      "description": "Pending restaurant staff invitation created by Owner/Admin without storing passwords. Claimed upon verified sign-in.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "emailHash": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "restaurantSlug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "role": {
+          "type": "string",
+          "enum": ["ADMIN", "MANAGER", "KITCHEN", "STAFF"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "ACTIVE", "INACTIVE"]
+        },
+        "customPermissions": {
+          "type": "array"
+        },
+        "invitedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "invitedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "claimedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "emailHash",
+        "restaurantId",
+        "restaurantName",
+        "restaurantSlug",
+        "name",
+        "email",
+        "phone",
+        "role",
+        "status",
+        "customPermissions",
+        "invitedBy",
+        "invitedByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StaffInviteLookup": {
+      "title": "StaffInviteLookup",
+      "description": "Email-scoped invitation index allowing verified signed-in users to discover and claim pending restaurant staff invitations.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "restaurantSlug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "inviteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["ADMIN", "MANAGER", "KITCHEN", "STAFF"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "ACTIVE", "INACTIVE"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "restaurantId",
+        "restaurantName",
+        "restaurantSlug",
+        "inviteId",
+        "role",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditLogEntry": {
+      "title": "AuditLogEntry",
+      "description": "Append-only operational and staff governance audit log scoped to a restaurantId.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "STAFF_CREATED",
+            "STAFF_ROLE_CHANGED",
+            "STAFF_PERMISSIONS_CHANGED",
+            "STAFF_DEACTIVATED",
+            "STAFF_REACTIVATED",
+            "BUSINESS_HOURS_UPDATED",
+            "ORDERING_PAUSED",
+            "ORDERING_RESUMED",
+            "RESTAURANT_FORCE_CLOSED",
+            "RESTAURANT_FORCE_OPEN",
+            "RESTAURANT_AUTO_SCHEDULE",
+            "GENERAL_SETTINGS_UPDATED",
+            "ORDERING_SETTINGS_UPDATED",
+            "MENU_ITEM_CREATED",
+            "MENU_ITEM_UPDATED",
+            "MENU_ITEM_PRICE_CHANGED",
+            "MENU_ITEM_DELETED",
+            "ORDER_CANCELLED",
+            "ORDER_PREP_TIME_UPDATED"
+          ]
+        },
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "actorRole": {
+          "type": "string",
+          "enum": ["OWNER", "ADMIN", "MANAGER", "KITCHEN", "STAFF"]
+        },
+        "targetId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "targetName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "restaurantId",
+        "action",
+        "actorUid",
+        "actorName",
+        "actorRole",
+        "summary",
+        "createdAt"
+      ]
+    },
+    "MenuCategory": {
+      "title": "MenuCategory",
+      "description": "Category for organizing digital menu items within a restaurant.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "restaurantId",
+        "name",
+        "description",
+        "imageUrl",
+        "sortOrder",
+        "isActive",
+        "isPublished",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Dish or beverage listed on a restaurant's digital menu with variants, add-ons, dietary flags, and tags.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "price": {
+          "type": "number"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "isVegetarian": {
+          "type": "boolean"
+        },
+        "isVegan": {
+          "type": "boolean"
+        },
+        "isSpicy": {
+          "type": "boolean"
+        },
+        "isAvailable": {
+          "type": "boolean"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "variants": {
+          "type": "array"
+        },
+        "addOns": {
+          "type": "array"
+        },
+        "tags": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "restaurantId",
+        "categoryId",
+        "name",
+        "description",
+        "price",
+        "imageUrl",
+        "isVegetarian",
+        "isVegan",
+        "isSpicy",
+        "isAvailable",
+        "isPublished",
+        "featured",
+        "sortOrder",
+        "variants",
+        "addOns",
+        "tags",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MenuScan": {
+      "title": "MenuScan",
+      "description": "Audit log record of an uploaded physical menu scan processed via AI.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "fileType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "fileUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["UPLOADED", "PROCESSING", "REVIEW", "IMPORTED", "FAILED"]
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "extractedCategoriesCount": {
+          "type": "number"
+        },
+        "extractedItemsCount": {
+          "type": "number"
+        },
+        "errorMessage": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "restaurantId",
+        "fileName",
+        "fileType",
+        "fileUrl",
+        "status",
+        "createdBy",
+        "createdByName",
+        "extractedCategoriesCount",
+        "extractedItemsCount",
+        "errorMessage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RestaurantTable": {
+      "title": "RestaurantTable",
+      "description": "Physical dining table with unique opaque QR token inside a restaurant.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tableNumber": {
+          "type": "number"
+        },
+        "tableName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "qrToken": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "restaurantId",
+        "tableNumber",
+        "tableName",
+        "qrToken",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicTableToken": {
+      "title": "PublicTableToken",
+      "description": "Public zero-PII table lookup document keyed by opaque qrToken under a restaurant for customer QR resolution without listing tables.",
+      "type": "object",
+      "properties": {
+        "qrToken": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tableId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tableNumber": {
+          "type": "number"
+        },
+        "tableName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "qrToken",
+        "restaurantId",
+        "tableId",
+        "tableNumber",
+        "tableName",
+        "isActive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Dine-in order placed within a restaurant with self-contained item snapshots, customer details, payment status, status history, and preparation timer fields.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tableId": {
+          "type": "string"
+        },
+        "tableNumber": {
+          "type": "number"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "accessToken": {
+          "type": "string",
+          "minLength": 24,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "customer": {
+          "type": "object",
+          "description": "Private customer name and mobile number stored strictly inside the staff-only order document."
+        },
+        "items": {
+          "type": "array",
+          "description": "Self-contained item, variant, and add-on price snapshots at order creation time."
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "tax": {
+          "type": "number"
+        },
+        "serviceCharge": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 10
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["DINE_IN", "COUNTER", "TAKEAWAY"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "CONFIRMED", "PREPARING", "READY", "COMPLETED", "CANCELLED"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["UNPAID", "PAID", "FAILED", "REFUNDED"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "statusHistory": {
+          "type": "array"
+        },
+        "preparationTimeMinutes": {
+          "type": "number"
+        },
+        "preparationStartedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "estimatedReadyAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "preparationTimeHistory": {
+          "type": "array"
+        },
+        "cancelReason": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "cancelNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "cancelledAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "cancelledBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "cancelledByRole": {
+          "type": "string",
+          "enum": ["OWNER", "ADMIN", "MANAGER", "KITCHEN", "STAFF", "CUSTOMER"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "restaurantId",
+        "tableId",
+        "tableNumber",
+        "orderNumber",
+        "accessToken",
+        "requestId",
+        "customer",
+        "items",
+        "subtotal",
+        "tax",
+        "serviceCharge",
+        "total",
+        "currency",
+        "orderType",
+        "status",
+        "paymentStatus",
+        "notes",
+        "statusHistory",
+        "preparationTimeMinutes",
+        "preparationStartedAt",
+        "estimatedReadyAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicOrderView": {
+      "title": "PublicOrderView",
+      "description": "Token-keyed, zero-phone-PII real-time order confirmation projection allowing a customer to subscribe to their own order status without making orders listable or readable by arbitrary document ID.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantSlug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "restaurantName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "accessToken": {
+          "type": "string",
+          "minLength": 24,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32
+        },
+        "tableId": {
+          "type": "string"
+        },
+        "tableNumber": {
+          "type": "number"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "items": {
+          "type": "array"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "tax": {
+          "type": "number"
+        },
+        "serviceCharge": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 10
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["DINE_IN", "COUNTER", "TAKEAWAY"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "CONFIRMED", "PREPARING", "READY", "COMPLETED", "CANCELLED"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["UNPAID", "PAID", "FAILED", "REFUNDED"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "preparationTimeMinutes": {
+          "type": "number"
+        },
+        "preparationStartedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "estimatedReadyAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "cancelReason": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "cancelledAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "statusTimeline": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "restaurantId",
+        "restaurantSlug",
+        "restaurantName",
+        "accessToken",
+        "orderNumber",
+        "tableId",
+        "tableNumber",
+        "customerName",
+        "items",
+        "subtotal",
+        "tax",
+        "serviceCharge",
+        "total",
+        "currency",
+        "orderType",
+        "status",
+        "paymentStatus",
+        "notes",
+        "preparationTimeMinutes",
+        "preparationStartedAt",
+        "estimatedReadyAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyAnalyticsSummary": {
+      "title": "DailyAnalyticsSummary",
+      "description": "Pre-aggregated daily restaurant sales and order metrics keyed by YYYY-MM-DD in restaurant timezone for scalable historical analytics.",
+      "type": "object",
+      "properties": {
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 10
+        },
+        "orderCount": { "type": "number" },
+        "completedOrders": { "type": "number" },
+        "cancelledOrders": { "type": "number" },
+        "grossOrderValue": { "type": "number" },
+        "completedRevenue": { "type": "number" },
+        "cancelledValue": { "type": "number" },
+        "subtotalTotal": { "type": "number" },
+        "taxTotal": { "type": "number" },
+        "serviceChargeTotal": { "type": "number" },
+        "hourlyOrders": { "type": "object" },
+        "hourlyRevenue": { "type": "object" },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "restaurantId",
+        "date",
+        "timezone",
+        "currency",
+        "orderCount",
+        "completedOrders",
+        "cancelledOrders",
+        "grossOrderValue",
+        "completedRevenue",
+        "cancelledValue",
+        "subtotalTotal",
+        "taxTotal",
+        "serviceChargeTotal",
+        "hourlyOrders",
+        "hourlyRevenue",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile data readable and writable only by the owning user."
+    },
+    "/userMemberships/{uid}/restaurants/{restaurantId}": {
+      "schema": { "$ref": "#/entities/UserMembership" },
+      "description": "Per-user index of restaurant memberships supporting multi-restaurant access and role/status sync."
+    },
+    "/staffInviteLookup/{lookupId}": {
+      "schema": { "$ref": "#/entities/StaffInviteLookup" },
+      "description": "Email-scoped invitation lookup index allowing verified signed-in users to discover pending invites without enumerating other restaurants."
+    },
+    "/restaurants/{restaurantId}": {
+      "schema": { "$ref": "#/entities/Restaurant" },
+      "description": "Private multi-tenant restaurant configuration, business hours, ordering controls, and notification settings."
+    },
+    "/publicRestaurants/{slug}": {
+      "schema": { "$ref": "#/entities/PublicRestaurant" },
+      "description": "Public storefront projection keyed by unique URL-safe slug including business hours and ordering status without private PII."
+    },
+    "/restaurants/{restaurantId}/staff/{staffUid}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Authoritative staff membership, RBAC role, custom STAFF permissions, and ACTIVE/INACTIVE status per restaurant."
+    },
+    "/restaurants/{restaurantId}/staffInvites/{inviteId}": {
+      "schema": { "$ref": "#/entities/StaffInvite" },
+      "description": "Pending staff invitations created by Owner/Admin (zero password storage) claimed upon verified login."
+    },
+    "/restaurants/{restaurantId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogEntry" },
+      "description": "Append-only governance and operational audit log scoped to a restaurantId."
+    },
+    "/restaurants/{restaurantId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/MenuCategory" },
+      "description": "Menu categories scoped to a restaurantId."
+    },
+    "/restaurants/{restaurantId}/menuItems/{menuItemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Menu items with variants, add-ons, dietary metadata, and tags scoped to a restaurantId."
+    },
+    "/restaurants/{restaurantId}/menuScans/{scanId}": {
+      "schema": { "$ref": "#/entities/MenuScan" },
+      "description": "AI menu scanner upload and extraction history scoped to a restaurantId."
+    },
+    "/restaurants/{restaurantId}/tables/{tableId}": {
+      "schema": { "$ref": "#/entities/RestaurantTable" },
+      "description": "Dining tables and QR tokens scoped to a restaurantId."
+    },
+    "/restaurants/{restaurantId}/publicTableTokens/{qrToken}": {
+      "schema": { "$ref": "#/entities/PublicTableToken" },
+      "description": "Opaque QR token lookup documents scoped strictly to a restaurantId for single-document customer QR resolution."
+    },
+    "/restaurants/{restaurantId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Staff-scoped dine-in orders containing private customer phone details, price snapshots, and kitchen prep timer fields."
+    },
+    "/restaurants/{restaurantId}/publicOrderViews/{accessToken}": {
+      "schema": { "$ref": "#/entities/PublicOrderView" },
+      "description": "Opaque token-keyed real-time customer order tracking view (get-only, never listable, zero phone PII)."
+    },
+    "/restaurants/{restaurantId}/analyticsDaily/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyAnalyticsSummary" },
+      "description": "Restaurant-scoped daily analytics rollup keyed by YYYY-MM-DD in restaurant timezone. Readable only by authorized staff with sales analytics permissions."
+    }
+  }
+}
